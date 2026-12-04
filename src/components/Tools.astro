@@ -21,6 +21,7 @@ import storage from "../assets/screens/storage.png";
 import magic from "../assets/screens/magic.png";
 import explorer from "../assets/screens/explorer.png";
 import large from "../assets/screens/large.png";
+import sleep from "../assets/screens/sleep.png";
 
 // `y` is the middle of the tool's sidebar row, in a 1100 x 803 frame of the
 // screenshot. `big` and `sub` are the headline the screen shows (demo data).
@@ -68,6 +69,9 @@ const tools: Tool[] = [
   { group: "Files", name: "Large Files", line: "The biggest files hiding on your Mac, wherever they are.", shot: large, color: "#ffc66e", y: 616, href: "#try",
     big: "35.5 GB", sub: "in the 11 biggest files",
     alt: "Large Files: 35.5 GB in the 11 biggest files, with recommended installers and archives to remove." },
+  { group: "Files", name: "Sleep", line: "Projects that are safe on GitHub leave your Mac, and come back with one click.", shot: sleep, color: "#b4c2ff", y: 653, href: "#sleep",
+    big: "13.8 GB", sub: "can sleep safely",
+    alt: "Sleep: 13.8 GB can sleep safely, with projects on a glass tile under GitHub and GitLab clouds, and a list showing each project's branches on GitHub." },
 ];
 
 const H = 803; // screenshot height in the frame `y` is measured in
@@ -102,6 +106,7 @@ const f = data[first];
           </div>
           <div class="side" data-tw-side>
             <img class="sl" src={f.src} srcset={f.srcset} sizes={sizes} alt="" aria-hidden="true" width="1100" height="803" loading="lazy" decoding="async" />
+            <span class="fake" aria-hidden="true" style={`top:${((tools.find((t) => t.name === "Sleep")!.y / H) * 100).toFixed(3)}%`}><i><svg viewBox="0 0 18 18"><path d="M12.6 13.2A6 6 0 0 1 7 3.2a6 6 0 1 0 7.9 7.9 6 6 0 0 1-2.3 2.1z" fill="#fff"/><circle cx="14" cy="4.6" r="1" fill="#fff"/></svg></i>Sleep</span>
             <div class="rows" role="group" aria-label="Tools">
               {data.map((t, i) => (
                 <button type="button" class="row" style={`top:${(t.y * 100).toFixed(3)}%`} aria-label={t.name} aria-pressed={i === first ? "true" : "false"} data-i={i}></button>
@@ -162,7 +167,22 @@ const f = data[first];
     transform: translateZ(46px); box-shadow: 18px 24px 40px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.25);
   }
   .side :global(.sl) { position: absolute; top: 0; left: 0; height: 100%; width: 462.1%; max-width: none; display: block; }
-  .rows { position: absolute; inset: 0; }
+  .rows { position: absolute; inset: 0; z-index: 2; }
+  /* Screens taken before Sleep existed have no Sleep row: draw it, in the
+     app's own sizes (icon 28 px at x 17, label 13 px at x 55, in a 1045 px
+     wide window; the sidebar here is 238 of 1100). Hidden on Sleep's screen. */
+  .side { container-type: inline-size; }
+  .fake {
+    position: absolute; z-index: 1; left: 7.5cqw; translate: 0 -50%; display: flex; align-items: center; gap: 4.2cqw;
+    font-size: 5.75cqw; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.7); white-space: nowrap; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .fake i {
+    width: 11.8cqw; height: 11.8cqw; border-radius: 3.4cqw; flex: none; box-shadow: 0 0.8cqw 3.4cqw rgba(0, 0, 0, 0.2);
+    display: grid; place-items: center; background: linear-gradient(135deg, #b4c2ff, #3b3f9e);
+  }
+  .fake svg { width: 58%; height: 58%; }
+  .tw[data-cur="Sleep"] .fake { opacity: 0; }
   .row {
     position: absolute; left: 4%; width: 92%; height: 4.3%; translate: 0 -50%;
     border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: background 0.2s;

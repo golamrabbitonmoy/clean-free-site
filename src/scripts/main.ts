@@ -113,6 +113,7 @@ whenNear(document.querySelector("[data-jar]"), () =>
   load(() => import("./jar3d"), (m) => m.mountJar(), () => document.querySelector("[data-jar]")?.classList.add("no-webgl")),
 );
 whenNear(document.querySelector("[data-dev]"), () => load(() => import("./dev"), (m) => m.mountDev()));
+whenNear(document.querySelector("[data-sleep]"), () => load(() => import("./sleep"), (m) => m.mountSleep()));
 whenNear(document.querySelector("[data-demos]"), () => load(() => import("./demos"), (m) => m.mountDemos()));
 whenNear(document.querySelector("[data-compare]"), () => load(() => import("./beforeafter"), (m) => m.mountCompare()));
 whenNear(document.querySelector("[data-tools]"), () => load(() => import("./tools"), (m) => m.mountTools()));

@@ -102,6 +102,7 @@ export function mountTools() {
     busy = true;
     const t = tools[i];
     const calm = reduced.matches;
+    root.dataset.cur = t.name;
     await warm(i);
 
     const oldScreens = [...base.querySelectorAll<HTMLImageElement>(".lyr")];

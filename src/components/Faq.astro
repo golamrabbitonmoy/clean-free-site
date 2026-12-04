@@ -12,11 +12,15 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Does it upload anything?",
-    a: `No. Everything is measured on your Mac and stays there. Clean Free goes online to check GitHub for a new version. Its Developer tool talks to GitHub or GitLab only when you use its Git features, signed in as you. More in the <a href="${base}/privacy">privacy note</a>.`,
+    a: `No. Everything is measured on your Mac and stays there. Clean Free goes online to check GitHub for a new version. Its Developer and Sleep tools talk to GitHub or GitLab only when you use them, signed in as you. Nothing is uploaded: Sleep only reads what's already there. More in the <a href="${base}/privacy">privacy note</a>.`,
   },
   {
     q: "Will it delete my files?",
     a: "Only the ones you pick. Every action shows what it will do and waits for your OK, and files go to the Trash first so you can put them back. Code, Git data and macOS system folders are never removed.",
+  },
+  {
+    q: "Where does a project go when it sleeps?",
+    a: "To the Trash, after Clean Free checks live that every branch is on GitHub or GitLab. A folder with the same name stays where it was, holding the files Git never had (like .env) and a Wake file. The space is freed when you empty the Trash; from then on the online copy is the one Wake clones back, so keep it there.",
   },
   {
     q: "Which Macs does it run on?",

@@ -1,0 +1,268 @@
+---
+// Act four, Sleep: a project that's safe on GitHub leaves the Mac without
+// being deleted, and comes back with one click. The scene is the app's own
+// (a night-glass tile, a cloud per place projects live online). Visitors pick
+// a project, watch the checks, put it to sleep and wake it again
+// (src/scripts/sleep.ts). Projects, sizes and checks are the app's demo data.
+const projects = [
+  { id: "shop", name: "shop-admin", mark: "JS", a: "#a6f0a0", b: "#1f9d6b", size: "3.8 GB", gb: 3.8, branches: 7, x: 34, y: 38,
+    files: ["src/", ".git/", "node_modules/", "package.json", ".env"], keep: [".env"], again: "node_modules/ · npm install makes it again" },
+  { id: "weather", name: "flutter-weather", mark: "Fl", a: "#9fd8ff", b: "#2a6be0", size: "2.4 GB", gb: 2.4, branches: 3, x: 68, y: 40,
+    files: ["lib/", ".git/", "build/", "pubspec.yaml"], keep: [], again: "build/ · flutter build makes it again" },
+  { id: "cli", name: "rust-cli", mark: "Rs", a: "#ffb59a", b: "#c2512f", size: "4.6 GB", gb: 4.6, branches: 2, x: 50, y: 70,
+    files: ["src/", ".git/", "target/", "Cargo.toml", "notes.local.md"], keep: ["notes.local.md"], again: "target/ · cargo build makes it again" },
+];
+---
+
+<section class="act sleep-act" id="sleep" data-sleep aria-labelledby="sleep-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="act-head center">
+      <p class="eyebrow rv">Act four · Sleep</p>
+      <h2 id="sleep-title" class="h2 split">Free the space. Keep the&nbsp;project.</h2>
+      <p class="lead rv" style="--d:120ms">
+        A project that's safe on GitHub can leave your Mac without being deleted. Clean Free proves it's all online first, and brings it back with one click.
+      </p>
+    </div>
+
+    <div class="sw glass rv" style="--d:160ms">
+      <div class="sw-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sw-title">Sleep</span>
+        <span class="sw-path mono" data-path>~/Projects/shop-admin</span>
+      </div>
+
+      <div class="sw-body">
+        <div class="stage" data-stage>
+          <div class="scene" data-scene>
+            <div class="sky" aria-hidden="true">
+              {Array.from({ length: 22 }, (_, i) => (
+                <span class="star" style={`left:${(i * 173) % 430 + 6}px; top:${(i * 97) % 120 + 6}px; --s:${i % 5 === 0 ? 3 : 2}px; animation-delay:${(i % 7) * 0.5}s`} />
+              ))}
+              <span class="moon" />
+            </div>
+
+            <div class="cloud" data-cloud aria-hidden="true">
+              <div class="cloud-body" data-cloud-body>
+                <span class="puff p1" /><span class="puff p2" /><span class="puff p3" /><span class="puff p4" />
+                <span class="base" />
+                <div class="nest" data-nest></div>
+                <span class="lip" />
+              </div>
+              <span class="cloud-label">GitHub <em data-cloud-count hidden>0</em></span>
+            </div>
+
+            <div class="ground" aria-hidden="true"></div>
+            <div class="float">
+              <div class="tile">
+                <span class="grid" aria-hidden="true"></span>
+                <span class="ripple" data-ripple aria-hidden="true"></span>
+                {projects.map((p) => (
+                  <div class="stand" data-stand={p.id} style={`--x:${p.x}%; --y:${p.y}%; --a:${p.a}; --b:${p.b}`}>
+                    <span class="shade" />
+                    <div class="up">
+                      <button type="button" class="block" data-pick={p.id} aria-label={`Pick ${p.name}, ${p.size}`} aria-pressed={p.id === "shop" ? "true" : "false"}>
+                        <span class="block-top" /><i>{p.mark}</i>
+                      </button>
+                      <span class="ghost" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+                      <span class="bubble on-tile" data-wrap aria-hidden="true"><span class="ring" /><i>{p.mark}</i></span>
+                      <span class="drops" aria-hidden="true">{Array.from({ length: 7 }, (_, n) => <span style={`--i:${n}`} />)}</span>
+                      <span class="tagname">{p.name}<em>{p.size}</em></span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <span class="bubble flying" data-flyer aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="term" aria-live="polite">
+            <div class="term-head"><span class="mono small">What Clean Free checks</span></div>
+            <pre class="mono" data-term></pre>
+          </div>
+          <div class="folder" data-folder>
+            <p class="folder-t"><span>In the folder</span><span class="mono" data-folder-path>~/Projects/shop-admin</span></p>
+            <ul class="files mono" data-files></ul>
+            <p class="trash-note small" data-trash-note hidden></p>
+          </div>
+          <div class="go">
+            <span class="small" data-note>Pick a project on the glass. Nothing moves until you click.</span>
+            <button class="btn primary small" type="button" data-go data-magnetic="0.2"><span class="lbl" data-go-label>Put to sleep</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li class="rv"><b>Proof first.</b> Every branch is compared with GitHub, live, with <code>git ls-remote</code>. Uncommitted work, an unpushed commit or a missing tag means it doesn't sleep.</li>
+      <li class="rv" style="--d:80ms"><b>Nothing is deleted.</b> The project goes to the Trash. The space is freed when you empty it, and by then GitHub has the copy.</li>
+      <li class="rv" style="--d:160ms"><b>Private files stay.</b> Files Git never had, like <code>.env</code>, stay in a folder with the same name, next to a Wake file.</li>
+      <li class="rv" style="--d:240ms"><b>One click back.</b> Wake clones it into the same folder, puts its branches back and moves your private files in again.</li>
+    </ul>
+  </div>
+  <script type="application/json" data-sleep-data set:html={JSON.stringify(projects)} />
+</section>
+
+<style>
+  .sleep-act { --s1: #1b2a6b; --s2: #3f74ad; --acc: #b4c2ff; }
+  .sw { position: relative; overflow: hidden; border-radius: 18px; background: rgba(8, 10, 34, 0.74); }
+  .sw-bar { display: flex; align-items: center; gap: 16px; height: 50px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .lights { display: inline-flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .sw-title { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .sw-path { margin-left: auto; font-size: 12px; color: var(--faint); }
+  .sw-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; padding: 20px; }
+
+  /* ---- the scene: drawn at 440 x 360 and scaled to fit (--k) */
+  .stage { position: relative; aspect-ratio: 440 / 360; width: 100%; align-self: center; }
+  .scene { --k: 1; --deg: calc(40deg + var(--px, 0) * 10deg); position: absolute; left: 0; top: 0; width: 440px; height: 360px; perspective: 1100px; transform: scale(var(--k)); transform-origin: 0 0; }
+  .sky { position: absolute; inset: 0; pointer-events: none; }
+  .star { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .55; box-shadow: 0 0 4px #fff; animation: twinkle 3.8s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .12; transform: scale(.6); } }
+  .moon { position: absolute; right: 18px; top: 8px; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset -9px 3px 0 0 #fff2c9; rotate: -18deg; filter: drop-shadow(0 0 8px rgba(255, 238, 190, .6)); }
+
+  .cloud { position: absolute; left: 50%; top: 10px; width: 176px; height: 100px; margin-left: -88px; animation: drift 14s ease-in-out infinite; }
+  @keyframes drift { 0%, 100% { transform: translate(-6px, 0); } 50% { transform: translate(6px, -4px); } }
+  .cloud-body { position: absolute; inset: 0; transform-origin: 50% 85%; filter: drop-shadow(0 10px 16px rgba(6, 10, 46, .45)) drop-shadow(0 0 24px rgba(170, 185, 255, .2)); }
+  .cloud-body.caught { animation: catch .75s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes catch { 30% { transform: scale(1.07, .92); } 62% { transform: scale(.97, 1.05); } }
+  .puff, .base, .lip { position: absolute; border-radius: 50%; background: radial-gradient(circle at 36% 26%, #fff 0%, #f2f4ff 24%, #cfd6fb 58%, #a3aee8 100%); box-shadow: inset -8px -12px 20px rgba(64, 76, 170, .36), inset 6px 8px 12px rgba(255, 255, 255, .7); }
+  .p1 { left: 12px; top: 34px; width: 62px; height: 62px; }
+  .p2 { left: 46px; top: 4px; width: 86px; height: 86px; }
+  .p3 { left: 104px; top: 22px; width: 64px; height: 64px; }
+  .p4 { left: 128px; top: 46px; width: 44px; height: 44px; }
+  .base { left: 6px; top: 54px; width: 164px; height: 44px; border-radius: 24px; }
+  .lip { left: 14px; top: 74px; width: 148px; height: 22px; border-radius: 14px; z-index: 3; background: linear-gradient(180deg, #dfe4ff, #aab4ec); box-shadow: inset 0 -6px 10px rgba(64, 76, 170, .35), inset 0 3px 6px rgba(255, 255, 255, .75); }
+  .nest { position: absolute; left: 16px; right: 16px; top: 28px; height: 50px; display: flex; justify-content: center; align-items: flex-end; z-index: 2; }
+  .cloud-label { position: absolute; top: 104px; left: 50%; translate: -50% 0; display: flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .82); white-space: nowrap; }
+  .cloud-label em { font-style: normal; font-size: 10px; padding: 0 6px; border-radius: 8px; background: rgba(255, 255, 255, .16); }
+
+  .bubble {
+    position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none;
+    background:
+      radial-gradient(circle at 31% 27%, rgba(255, 255, 255, .95) 0 7%, rgba(255, 255, 255, 0) 21%),
+      radial-gradient(circle at 70% 76%, rgba(255, 168, 236, .5), transparent 40%),
+      radial-gradient(circle at 26% 78%, rgba(130, 232, 255, .4), transparent 42%),
+      radial-gradient(circle closest-side, color-mix(in srgb, var(--b, #6d4ad8) 42%, rgba(120, 140, 255, .12)) 0 60%, rgba(210, 225, 255, .24) 80%, rgba(255, 255, 255, .8) 93%, rgba(200, 215, 255, .45) 100%);
+    box-shadow: 0 4px 10px rgba(8, 12, 50, .3);
+  }
+  .bubble i { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+  .nest :global(.bubble) { margin: 0 -3px; animation: bob 3.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  .flying { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; visibility: hidden; }
+  .flying.on { visibility: visible; }
+
+  .ground { position: absolute; left: 50%; top: 86%; width: 330px; height: 56px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(2, 4, 26, .65), transparent); filter: blur(6px); }
+  .float { position: absolute; inset: 0; transform-style: preserve-3d; animation: floaty 7s ease-in-out infinite; }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+  .tile {
+    position: absolute; left: 50%; top: 68%; width: 230px; height: 230px; margin: -115px 0 0 -115px; transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(var(--deg)); border-radius: 30px;
+    background: radial-gradient(70% 60% at 28% 22%, rgba(214, 224, 255, .55), transparent 60%), radial-gradient(100% 100% at 75% 85%, rgba(4, 8, 48, .4), transparent 70%), linear-gradient(135deg, #8296f2, #4254b8 52%, #262f7a);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 6px 6px 18px rgba(255, 255, 255, .25);
+  }
+  .tile::before, .tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .tile::before { transform: translateZ(-8px); background: #26307c; }
+  .tile::after { transform: translateZ(-16px); background: #141a50; box-shadow: 0 0 40px rgba(2, 4, 30, .6); }
+  .grid { position: absolute; inset: 14px; border-radius: 20px; background-image: linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+  .ripple { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 2px solid rgba(200, 215, 255, .7); opacity: 0; pointer-events: none; }
+  .ripple.go { animation: ripple 1.1s ease-out; }
+  @keyframes ripple { from { transform: scale(.08); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+
+  .stand { --w: 44px; position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; transform-style: preserve-3d; }
+  .shade { position: absolute; width: 66px; height: 66px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 6, 36, .55), transparent); transition: background .5s; }
+  .stand.picked .shade { background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 65%, transparent), transparent); }
+  .stand.checking .shade { animation: scanpulse 1s ease-out infinite; }
+  @keyframes scanpulse { 50% { transform: scale(1.35); opacity: .6; } }
+  .up { position: absolute; left: 0; bottom: 0; width: 80px; height: 130px; translate: -50% 0; transform-origin: 50% 100%; transform: rotateZ(calc(var(--deg) * -1)) rotateX(-58deg); pointer-events: none; transition: translate .4s cubic-bezier(.3, 1.4, .6, 1); }
+  .stand.picked .up { translate: -50% -6px; }
+  .block {
+    position: absolute; left: 50%; bottom: 0; width: var(--w); height: 38px; margin-left: -22px; padding: 0; border: 0; border-radius: 10px 10px 8px 8px; cursor: pointer; pointer-events: auto;
+    background: radial-gradient(60% 50% at 30% 20%, rgba(255, 255, 255, .6), transparent 60%), linear-gradient(160deg, var(--a), var(--b));
+    box-shadow: inset 0 -5px 8px rgba(0, 0, 0, .22), inset 0 1.5px 0 rgba(255, 255, 255, .65), 0 6px 10px rgba(4, 6, 36, .4);
+    transform-origin: 50% 100%; transition: scale .7s cubic-bezier(.3, 1.3, .6, 1), opacity .5s, filter .4s;
+  }
+  .stand:not(.picked) .block { filter: saturate(.6) brightness(.85); }
+  .block:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .block-top { position: absolute; left: 3px; right: 3px; top: 2px; height: 30%; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .06)); }
+  .block i { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 3px; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+  .stand.wrapped .block { scale: .55; }
+  .stand.asleep .block, .stand.waking .block { opacity: 0; scale: .2; pointer-events: none; }
+  .stand.back .block { animation: appear .7s cubic-bezier(.3, 1.6, .5, 1) .15s both; }
+  @keyframes appear { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .ghost { position: absolute; left: 50%; bottom: 0; width: 44px; height: 38px; margin-left: -22px; border-radius: 10px; border: 1.5px dashed rgba(205, 216, 255, .6); background: rgba(205, 216, 255, .07); opacity: 0; transition: opacity .4s; }
+  .stand.asleep .ghost, .stand.waking .ghost { opacity: 1; }
+  .ghost span { position: absolute; left: 55%; bottom: 60%; font-size: 10px; font-weight: 800; color: rgba(225, 232, 255, .85); opacity: 0; }
+  .stand.asleep .ghost span { animation: zz 3.6s ease-out infinite; }
+  .ghost span:nth-child(2) { animation-delay: 1.2s !important; }
+  .ghost span:nth-child(3) { animation-delay: 2.4s !important; }
+  @keyframes zz { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -22px) scale(1.15); } }
+  .on-tile { position: absolute; left: 50%; bottom: -8px; width: 66px; height: 66px; margin-left: -33px; transform: scale(0); opacity: 0; transition: transform .75s cubic-bezier(.3, 1.45, .5, 1), opacity .3s; box-shadow: none;
+    background:
+      radial-gradient(circle at 31% 27%, rgba(255, 255, 255, .95) 0 6%, rgba(255, 255, 255, 0) 20%),
+      radial-gradient(circle at 70% 76%, rgba(255, 168, 236, .45), transparent 40%),
+      radial-gradient(circle at 26% 78%, rgba(130, 232, 255, .35), transparent 42%),
+      radial-gradient(circle closest-side, rgba(150, 170, 255, .06) 0 62%, rgba(210, 225, 255, .22) 80%, rgba(255, 255, 255, .8) 94%, rgba(200, 215, 255, .4) 100%); }
+  .on-tile i, .on-tile .ring { display: none; }
+  .stand.wrapped .on-tile { transform: scale(1); opacity: 1; }
+  .stand.hidden-bubble .on-tile { visibility: hidden; }
+  .stand.waking .on-tile {
+    bottom: 42px; width: 42px; height: 42px; margin-left: -21px; transform: scale(1); opacity: 1; animation: hover 2.4s ease-in-out infinite;
+    background:
+      radial-gradient(circle at 31% 27%, rgba(255, 255, 255, .95) 0 7%, rgba(255, 255, 255, 0) 21%),
+      radial-gradient(circle at 70% 76%, rgba(255, 168, 236, .5), transparent 40%),
+      radial-gradient(circle at 26% 78%, rgba(130, 232, 255, .4), transparent 42%),
+      radial-gradient(circle closest-side, color-mix(in srgb, var(--b) 42%, rgba(120, 140, 255, .12)) 0 60%, rgba(210, 225, 255, .24) 80%, rgba(255, 255, 255, .8) 93%, rgba(200, 215, 255, .45) 100%);
+  }
+  .stand.waking .on-tile i, .stand.waking .on-tile .ring { display: grid; }
+  @keyframes hover { 50% { translate: 0 -5px; } }
+  .ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(rgba(255, 255, 255, .95) calc(var(--p, 0) * 360deg), rgba(255, 255, 255, .14) 0); mask-image: radial-gradient(circle closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); filter: drop-shadow(0 0 4px rgba(200, 215, 255, .8)); }
+  .stand.back .on-tile { bottom: 42px; width: 42px; height: 42px; margin-left: -21px; animation: pop .42s ease-out forwards; transform: scale(1); }
+  @keyframes pop { to { transform: scale(1.45); opacity: 0; } }
+  .drops span { position: absolute; left: 50%; bottom: 61px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: rgba(225, 233, 255, .95); box-shadow: 0 0 6px rgba(200, 215, 255, .9); opacity: 0; }
+  .stand.back .drops span { animation: drop .6s ease-out forwards; }
+  @keyframes drop { from { opacity: 1; transform: rotate(calc(var(--i) * 51deg)) translateY(-8px); } to { opacity: 0; transform: rotate(calc(var(--i) * 51deg)) translateY(-36px) scale(.4); } }
+  .tagname { position: absolute; left: 50%; bottom: 48px; translate: -50% 0; display: flex; gap: 6px; align-items: baseline; padding: 3px 8px; border-radius: 8px; white-space: nowrap; font-size: 11px; font-weight: 600; background: rgba(10, 14, 52, .78); opacity: 0; transition: opacity .3s; }
+  .tagname em { font-style: normal; font-weight: 500; color: var(--faint); }
+  .stand.picked:not(.asleep):not(.waking):not(.wrapped) .tagname { opacity: 1; }
+
+  /* ---- the side: checks, the folder, the button */
+  .side { display: grid; gap: 14px; align-content: start; }
+  .term { border-radius: 12px; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); overflow: hidden; }
+  .term-head { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .term pre { margin: 0; padding: 12px 14px; min-height: 176px; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; color: #cfd6ff; }
+  .term pre :global(.c) { color: #b4c2ff; }
+  .term pre :global(.g) { color: #8ff0c0; }
+  .term pre :global(.y) { color: #ffd38a; }
+  .term pre :global(.m) { color: var(--faint); }
+  .term pre :global(.cur) { display: inline-block; width: 7px; height: 14px; background: #cfd6ff; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .folder { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+  .folder-t { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+  .folder-t .mono { font-size: 12px; color: var(--faint); }
+  .files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; min-height: 28px; }
+  .files :global(li) { padding: 3px 9px; border-radius: 7px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); transition: opacity .4s, transform .4s var(--ease); }
+  .files :global(li.keep) { border-color: rgba(180, 194, 255, .45); background: rgba(180, 194, 255, .12); color: #dfe5ff; }
+  .files :global(li.wake) { border-color: rgba(255, 238, 190, .45); background: rgba(255, 238, 190, .1); color: #fff2c9; }
+  .files :global(li.out) { opacity: 0; transform: translateY(-6px); }
+  .trash-note { margin: 10px 0 0; }
+  .go { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+  .facts li { font-size: 14px; color: var(--muted); }
+  .facts b { display: block; color: #fff; margin-bottom: 4px; font-size: 15px; }
+  .facts code { color: #cfd6ff; font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .sw-body { grid-template-columns: 1fr; padding: 14px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .sw-path { display: none; }
+  }
+  @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .star, .cloud, .float, .nest :global(.bubble), .ghost span, .stand.waking .on-tile, .term pre :global(.cur) { animation: none !important; }
+  }
+</style>

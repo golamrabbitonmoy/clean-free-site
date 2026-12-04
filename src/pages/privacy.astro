@@ -32,6 +32,11 @@ import Footer from "../components/Footer.astro";
         when you ask, it uses Git and GitHub's or GitLab's own command-line tools, signed in as you, and talks only to the place you
         choose.
       </li>
+      <li>
+        <b>Sleep, only if you use it.</b> To check that a project is all online, it asks the project's own remote (GitHub, GitLab
+        or your server) what it has, with <code>git ls-remote</code>. Waking a project clones it from there. Both use Git as you,
+        and nothing is uploaded.
+      </li>
     </ul>
     <p>Nothing else is sent anywhere. There's no telemetry, crash reporting or usage tracking.</p>
 
