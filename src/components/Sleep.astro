@@ -1,6 +1,8 @@
 ---
-// Act four, Sleep: a project that's safe on GitHub leaves the Mac without
-// being deleted, and comes back with one click. The scene is the app's own
+// Act four, Sleep: finished work leaves the Mac without being deleted, and
+// comes back with one click. A project that's safe on GitHub sleeps online
+// (the demo); folders and big files sleep on the user's own drive (the facts
+// under it). The scene is the app's own
 // (a night-glass tile, a cloud per place projects live online). Visitors pick
 // a project, watch the checks, put it to sleep and wake it again
 // (src/scripts/sleep.ts). Projects, sizes and checks are the app's demo data.
@@ -19,9 +21,9 @@ const projects = [
   <div class="wrap">
     <div class="act-head center">
       <p class="eyebrow rv">Act four · Sleep</p>
-      <h2 id="sleep-title" class="h2 split">Free the space. Keep the&nbsp;project.</h2>
+      <h2 id="sleep-title" class="h2 split">Free the space. Keep the&nbsp;work.</h2>
       <p class="lead rv" style="--d:120ms">
-        A project that's safe on GitHub can leave your Mac without being deleted. Clean Free proves it's all online first, and brings it back with one click.
+        Finished work can leave your Mac without being deleted: a project that's safe on GitHub, or a folder, library or video, onto your own drive. Clean Free proves the copy first, and brings it back with one click.
       </p>
     </div>
 
@@ -95,11 +97,20 @@ const projects = [
       </div>
     </div>
 
+    <h3 class="facts-h rv">Code sleeps on GitHub</h3>
     <ul class="facts">
       <li class="rv"><b>Proof first.</b> Every branch is compared with GitHub, live, with <code>git ls-remote</code>. Uncommitted work, an unpushed commit or a missing tag means it doesn't sleep.</li>
       <li class="rv" style="--d:80ms"><b>Nothing is deleted.</b> The project goes to the Trash. The space is freed when you empty it, and by then GitHub has the copy.</li>
       <li class="rv" style="--d:160ms"><b>Private files stay.</b> Files Git never had, like <code>.env</code>, stay in a folder with the same name, next to a Wake file.</li>
       <li class="rv" style="--d:240ms"><b>One click back.</b> Wake clones it into the same folder, puts its branches back and moves your private files in again.</li>
+    </ul>
+
+    <h3 class="facts-h rv" id="sleep-drive">Folders and files sleep on your drive</h3>
+    <ul class="facts">
+      <li class="rv"><b>Finished work.</b> Final Cut and iMovie libraries, Logic and GarageBand projects, Lightroom catalogs, big folders, and files of 2 GB or more you haven't opened in months.</li>
+      <li class="rv" style="--d:80ms"><b>Read back, then trusted.</b> Every file is copied to the drive, read back from the drive itself and compared. Only then does the original go to the Trash.</li>
+      <li class="rv" style="--d:160ms"><b>Two drives, if you like.</b> Keep a second copy on another drive, and wake from whichever one is plugged in. Waking checks every file again.</li>
+      <li class="rv" style="--d:240ms"><b>Checked when you plug in.</b> Each time the drive comes back, what's asleep on it is looked at again, and read in full once a week. On the drive it's a normal folder you can always copy back by hand.</li>
     </ul>
   </div>
   <script type="application/json" data-sleep-data set:html={JSON.stringify(projects)} />
@@ -261,6 +272,8 @@ const projects = [
     .facts { grid-template-columns: 1fr 1fr; }
     .sw-path { display: none; }
   }
+  .facts-h { margin: 34px 0 12px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg, #fff); }
+  .facts-h + .facts { margin-top: 0; }
   @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) {
     .star, .cloud, .float, .nest :global(.bubble), .ghost span, .stand.waking .on-tile, .term pre :global(.cur) { animation: none !important; }
