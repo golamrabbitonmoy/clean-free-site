@@ -5,16 +5,47 @@ import icon from "../assets/app-icon.png";
 import { links } from "../lib/release";
 
 const fix = `xattr -cr "/Applications/Clean Free.app"`;
+const oneLine = `curl -fsSL https://golamrabbitonmoy.github.io/clean-free-site/install.sh | bash`;
+const brew = `brew install --cask golamrabbitonmoy/clean-free/clean-free`;
 ---
 
 <section class="install section" id="install" data-palette="uninstaller" aria-labelledby="install-title">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow reveal">Install</p>
-      <h2 id="install-title" class="h2 reveal" style="--d:60ms">Three steps, one honest extra click.</h2>
+      <h2 id="install-title" class="h2 reveal" style="--d:60ms">One line, and it's open.</h2>
       <p class="lead reveal" style="--d:120ms">
-        Clean Free isn't notarized by Apple yet. Notarizing costs a yearly fee, and Clean Free is free. So the first time you open
-        it, macOS asks you to confirm. Here's exactly what you'll see.
+        Open Terminal, paste this and press Return. It downloads the newest Clean Free, checks it's the real, untouched app,
+        puts it in Applications and opens it, with no security prompt.
+      </p>
+    </div>
+
+    <div class="quick glass reveal" style="--d:160ms">
+      <div class="code big">
+        <code>{oneLine}</code>
+        <button class="btn small primary" type="button" data-copy={oneLine}>
+          <Icon name="copy" size={15} /><span data-copy-label>Copy</span>
+        </button>
+      </div>
+      <p class="muted small">
+        Can't find Terminal? Press <b>⌘ Space</b>, type <b>Terminal</b> and press Return.
+      </p>
+      <div class="alt">
+        <span class="alt-label">Use Homebrew?</span>
+        <div class="code">
+          <code>{brew}</code>
+          <button class="btn small" type="button" data-copy={brew}>
+            <Icon name="copy" size={15} /><span data-copy-label>Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="or reveal">
+      <h3>Or download the DMG</h3>
+      <p class="muted">
+        Clean Free isn't notarized by Apple yet. Notarizing costs a yearly fee, and Clean Free is free. So when you install from
+        the DMG, macOS asks you to confirm the first time. Here's exactly what you'll see.
       </p>
     </div>
 
@@ -109,6 +140,41 @@ const fix = `xattr -cr "/Applications/Clean Free.app"`;
     gap: 16px;
     max-width: 720px;
     margin-bottom: clamp(32px, 5vw, 52px);
+  }
+  .quick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+  .code.big {
+    padding: 14px 12px 14px 18px;
+  }
+  .code.big code {
+    font-size: 15px;
+  }
+  .alt {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .alt-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .or {
+    display: grid;
+    gap: 10px;
+    max-width: 720px;
+    margin: clamp(40px, 6vw, 64px) 0 clamp(24px, 3vw, 32px);
+  }
+  .or h3 {
+    font-size: 22px;
   }
   .steps {
     display: grid;
@@ -361,6 +427,12 @@ const fix = `xattr -cr "/Applications/Clean Free.app"`;
     .steps,
     .more {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .alt {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
