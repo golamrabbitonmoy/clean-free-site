@@ -1,8 +1,58 @@
 // Wires up the page. Each scene is only loaded if its section is
 // on the page; heavy ones (three.js) load when they get near the screen.
-import { initMotion } from "./motion";
+import { initMotion, reduced, easeInOut, lerp } from "./motion";
 
 initMotion();
+
+// In-page links (the nav, "Watch the reveal", the FAQ) glide to their
+// section instead of jumping. Any wheel, touch, key or click takes the page
+// back, and "Reduce motion" keeps the browser's own jump.
+{
+  let raf = 0;
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
+  for (const t of ["wheel", "touchstart", "keydown", "mousedown"]) addEventListener(t, stop, { passive: true });
+
+  const root = document.documentElement;
+  // Where the browser itself would land: the section's top under the nav
+  // (html's scroll-padding-top), no further than the end of the page.
+  const dest = (el: Element) =>
+    Math.max(0, Math.min(
+      el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0),
+      root.scrollHeight - innerHeight,
+    ));
+  const path = (p: string) => p.replace(/\/$/, "");
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href*='#']");
+    if (!a || a.origin !== location.origin || path(a.pathname) !== path(location.pathname)) return;
+    const el = a.hash && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el || reduced.matches) return;
+    e.preventDefault();
+    stop();
+    const from = scrollY;
+    const dist = Math.abs(dest(el) - from);
+    // Longer trips take a little longer, never more than about a second and a half.
+    const dur = Math.min(1500, 450 + Math.sqrt(dist) * 9);
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur);
+      // Re-aim every frame, in case something above it changes height on the way.
+      scrollTo({ top: lerp(from, dest(el), easeInOut(t)), behavior: "instant" });
+      if (t < 1) raf = requestAnimationFrame(step);
+      else {
+        raf = 0;
+        // Now that we're there, let the browser record it: the URL, Back, and
+        // where Tab goes next. It lands on the same spot, so nothing moves.
+        location.hash = a.hash;
+      }
+    };
+    raf = requestAnimationFrame(step);
+  });
+}
 
 // Nav: glass once scrolled, and a hairline that shows how far you are.
 const nav = document.querySelector<HTMLElement>("[data-nav]");
