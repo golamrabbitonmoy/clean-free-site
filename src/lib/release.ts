@@ -12,7 +12,7 @@ export const links = {
 
 export type Release = { version: string; date: Date | null; notes: string };
 
-const FALLBACK: Release = { version: "0.3.1", date: new Date("2026-12-04T19:16:51Z"), notes: "" };
+const FALLBACK: Release = { version: "0.3.2", date: new Date("2026-12-04T20:36:33Z"), notes: "" };
 
 let cached: Promise<Release> | undefined;
 
