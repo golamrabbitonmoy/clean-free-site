@@ -115,6 +115,7 @@ whenNear(document.querySelector("[data-jar]"), () =>
 whenNear(document.querySelector("[data-dev]"), () => load(() => import("./dev"), (m) => m.mountDev()));
 whenNear(document.querySelector("[data-demos]"), () => load(() => import("./demos"), (m) => m.mountDemos()));
 whenNear(document.querySelector("[data-compare]"), () => load(() => import("./beforeafter"), (m) => m.mountCompare()));
+whenNear(document.querySelector("[data-tools]"), () => load(() => import("./tools"), (m) => m.mountTools()));
 
 // Copy buttons: <button data-copy="text"> with a [data-copy-label] inside.
 document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
