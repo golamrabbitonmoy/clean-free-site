@@ -1,0 +1,133 @@
+---
+// Every tool in the app, grouped like its sidebar, each with a real
+// screenshot from the app's browser preview (demo data). Copy follows the
+// app's own wording. Cloud Space is switched off in the shipped app, so it
+// isn't here.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import overview from "../assets/screens/overview.png";
+import health from "../assets/screens/health.png";
+import activity from "../assets/screens/activity.png";
+import suggestions from "../assets/screens/suggestions.png";
+import guardian from "../assets/screens/guardian.png";
+import cleanup from "../assets/screens/cleanup.png";
+import developer from "../assets/screens/developer.png";
+import email from "../assets/screens/email.png";
+import uninstaller from "../assets/screens/uninstaller.png";
+import storage from "../assets/screens/storage.png";
+import magic from "../assets/screens/magic.png";
+import explorer from "../assets/screens/explorer.png";
+import large from "../assets/screens/large.png";
+
+type Tool = { name: string; line: string; shot: ImageMetadata; alt: string; color: string; href?: string };
+const groups: { name: string; tools: Tool[] }[] = [
+  {
+    name: "Start",
+    tools: [
+      { name: "Overview", line: "Your whole Mac at a glance: what's used, what's free, what to do next.", shot: overview, color: "#5a8dff",
+        alt: "Overview: 61.0 GB free of 494 GB, a health score of 79, memory warning, CPU and battery cards, and a button to review 4 suggestions." },
+    ],
+  },
+  {
+    name: "Monitor",
+    tools: [
+      { name: "Mac Health", line: "One score out of 100, and what's lowering it.", shot: health, color: "#84f0c4",
+        alt: "Mac Health: a score of 79, Good, with cards for processor, memory, temperature, background tasks, battery and storage." },
+      { name: "Activity", line: "What's using your Mac's power and memory right now.", shot: activity, color: "#ffd27a",
+        alt: "Activity: 79% of power in use, shared across many apps, with a list of open apps." },
+      { name: "Suggestions", line: "A few things worth a look, and what you can do about each.", shot: suggestions, color: "#ffe39a",
+        alt: "Suggestions: 4 things are worth a look, such as an app using a lot of power and startup items pointing to missing programs." },
+      { name: "Storage Guardian", line: "Watches new files from the menu bar and speaks up when clutter piles up.", shot: guardian, color: "#d6a6ff",
+        alt: "Storage Guardian: one new file to keep or trash, plus an extracted archive, Xcode build data that grew 1.4 GB today, an old installer and two identical screenshots." },
+    ],
+  },
+  {
+    name: "Clean",
+    tools: [
+      { name: "Cleanup", line: "Caches, logs and build leftovers that are safe to clear.", shot: cleanup, color: "#93e394", href: "#try",
+        alt: "Cleanup: 14.4 GB can be cleared safely, with a Clean 14.4 GB button." },
+      { name: "Developer", line: "Every project's build output and packages, checked with Git first.", shot: developer, color: "#7fd8ff", href: "#developer",
+        alt: "Developer: 59.3 GB in developer caches, with 41.8 GB ready to clear and a note that nothing runs until you confirm." },
+      { name: "Email", line: "Mail's attachment copies, cache and leftovers, always keeping one copy.", shot: email, color: "#8fe3f0", href: "#try",
+        alt: "Email: 1.7 GB of email files can be cleared out of 4.9 GB, sorted into large, old, duplicates, Mail cache, temporary and orphaned." },
+    ],
+  },
+  {
+    name: "Apps",
+    tools: [
+      { name: "Uninstaller", line: "Apps and everything they leave behind in your Library.", shot: uninstaller, color: "#74d6f4",
+        alt: "Uninstaller: 8 apps using 7.5 GB, listed by size, with Safari marked as coming with macOS." },
+    ],
+  },
+  {
+    name: "Files",
+    tools: [
+      { name: "Storage Intelligence", line: "What's consuming your Mac's storage, and what could come back.", shot: storage, color: "#f3c97a", href: "#jar",
+        alt: "Storage Intelligence: a jar of layers showing 61 GB free and 52.6 GB potentially recoverable." },
+      { name: "Magic Folder", line: "Pick a messy folder and see it tidied, before anything moves.", shot: magic, color: "#f3d48f", href: "#before-after",
+        alt: "Magic Folder: pick a folder to tidy, with protected projects and a before-and-after layout." },
+      { name: "Space Explorer", line: "Your folders as planets, sized by what they hold.", shot: explorer, color: "#ff93b3", href: "#try",
+        alt: "Space Explorer: Home at 163 GB with folders as planets, and a list of folders by size." },
+      { name: "Large Files", line: "The biggest files hiding on your Mac, wherever they are.", shot: large, color: "#ffc66e", href: "#try",
+        alt: "Large Files: 35.5 GB in the 11 biggest files, with recommended installers and archives to remove." },
+    ],
+  },
+];
+const count = groups.reduce((n, g) => n + g.tools.length, 0);
+---
+
+<section class="act tools-act" id="tools" aria-labelledby="tools-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="act-head center">
+      <p class="eyebrow rv">Everything in the box</p>
+      <h2 id="tools-title" class="h2 split">{count} tools. One free app.</h2>
+      <p class="lead rv" style="--d:120ms">Grouped the way the app's sidebar is. Every picture is the real app, running with example data.</p>
+    </div>
+
+    <ul class="grid">
+      {groups.flatMap((g) => g.tools.map((t) => ({ ...t, group: g.name }))).map((t, i) => (
+        <li class:list={["card glass rv", { wide: i === 0, tilt: i > 0 }]} style={`--c:${t.color}; --d:${(i % 3) * 70}ms`} data-tilt="4">
+          <div class="shot">
+            <Image src={t.shot} alt={t.alt} widths={i === 0 ? [640, 1000, 1400] : [420, 640, 900]} sizes={i === 0 ? "(max-width: 700px) 92vw, 760px" : "(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px"} loading="lazy" decoding="async" format="webp" quality={78} />
+          </div>
+          <div class="txt">
+            <span class="grp">{t.group}</span>
+            <h3><i aria-hidden="true"></i>{t.name}</h3>
+            <p>{t.line}</p>
+            {t.href && <a class="more" href={t.href}>See it work <span aria-hidden="true">→</span></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tools-act { --s1: #2a3f9a; --s2: #6a3fd1; --acc: #a9c3ff; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { overflow: hidden; border-radius: 20px; display: grid; grid-template-rows: auto 1fr; }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0b0a1a; border-bottom: 1px solid var(--line); }
+  .shot :global(img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%;
+    transition: transform 0.9s var(--ease);
+  }
+  .card:hover .shot :global(img) { transform: scale(1.04); }
+  .txt { padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; }
+  .grp { font-size: 12px; letter-spacing: -0.01em; color: var(--faint); }
+  .txt h3 { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; letter-spacing: -0.022em; }
+  .txt h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .wide { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: 1.6fr 1fr; }
+  .wide .shot { aspect-ratio: 16 / 9; border-bottom: 0; border-right: 1px solid var(--line); }
+  .wide .shot :global(img) { object-position: 50% 40%; }
+  .wide .txt { align-content: center; padding: 28px 32px; gap: 10px; }
+  .wide h3 { font-size: 24px; letter-spacing: 0.009em; }
+  .wide p { font-size: 17px; letter-spacing: -0.022em; line-height: 1.47; }
+  .txt p { font-size: 14px; letter-spacing: -0.016em; color: var(--muted); line-height: 1.43; }
+  .more { justify-self: start; margin-top: 4px; font-size: 14px; color: var(--c); text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .wide { grid-template-columns: minmax(0, 1fr); } .wide .shot { border-right: 0; border-bottom: 1px solid var(--line); } .wide .txt { padding: 18px; } }
+  @media (max-width: 620px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .shot :global(img) { transition: none; } .card:hover .shot :global(img) { transform: none; } }
+</style>

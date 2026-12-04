@@ -1,0 +1,119 @@
+---
+import Icon from "./Icon.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const faqs: { q: string; a: string }[] = [
+  {
+    q: "Is it really free?",
+    a: "Yes. There's no trial, no subscription, no account and no ads. Every tool works from the first day, and updates are free too.",
+  },
+  {
+    q: "Why does macOS warn me the first time?",
+    a: `Clean Free isn't notarized by Apple yet, so macOS can't check it for you and asks you to confirm once. <a href="#install">The install steps</a> show exactly what to click.`,
+  },
+  {
+    q: "Does it upload anything?",
+    a: `No. Everything is measured on your Mac and stays there. Clean Free goes online to check GitHub for a new version. Its Developer tool talks to GitHub or GitLab only when you use its Git features, signed in as you. More in the <a href="${base}/privacy">privacy note</a>.`,
+  },
+  {
+    q: "Will it delete my files?",
+    a: "Only the ones you pick. Every action shows what it will do and waits for your OK, and files go to the Trash first so you can put them back. Code, Git data and macOS system folders are never removed.",
+  },
+  {
+    q: "Which Macs does it run on?",
+    a: "Both Apple Silicon and Intel Macs, from one download.",
+  },
+  {
+    q: "How do updates work?",
+    a: "Clean Free checks for a new version a few seconds after it opens and every few hours after that. When one is ready, a card shows what's new, and you can update now or later. You can also pick Check for Updates… in the app menu or the menu bar. Rarely, an update may be required to keep using the app, for example to fix something important.",
+  },
+  {
+    q: "Why does it want Full Disk Access?",
+    a: "macOS keeps some folders private, like Mail, Messages, Safari and the Trash. With Full Disk Access, Clean Free can measure everything, so its numbers are complete. It's optional, and nothing leaves your Mac.",
+  },
+  {
+    q: "How do I uninstall it?",
+    a: "In Storage Guardian → Settings, turn off “Start Storage Guardian when you log in”. Then quit Clean Free from its menu bar icon and drag it from Applications to the Trash.",
+  },
+];
+---
+
+<section class="faq section" id="faq" data-palette="magic" aria-labelledby="faq-title">
+  <div class="wrap inner">
+    <div class="head">
+      <p class="eyebrow reveal">FAQ</p>
+      <h2 id="faq-title" class="h2 reveal" style="--d:60ms">Questions, answered.</h2>
+    </div>
+    <div class="list">
+      {
+        faqs.map((f, i) => (
+          <details class="reveal" style={`--d:${Math.min(i, 4) * 50}ms`}>
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="chevron" size={18} />
+            </summary>
+            <p class="muted" set:html={f.a} />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .head {
+    display: grid;
+    gap: 14px;
+    position: sticky;
+    top: 96px;
+  }
+  .list {
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 4px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.3s var(--spring);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  details p {
+    padding: 0 4px 22px;
+    max-width: 44em;
+  }
+  details p :global(a) {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 860px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      position: static;
+    }
+  }
+</style>

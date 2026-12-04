@@ -1,0 +1,144 @@
+---
+// Act five: before / after. Magic Folder's real behaviour on an example
+// Downloads folder: projects are found first and locked in place, loose files
+// sort into the app's own categories, placeholder names get a real one.
+// Drag (or use the arrow keys on) the handle to compare.
+const mess = [
+  { n: "Xcode_16.dmg", t: "dmg", c: "#ffd36b" }, { n: "Untitled.docx", t: "doc", c: "#9fd2ff" }, { n: "IMG_0412.png", t: "png", c: "#ff9fbf" },
+  { n: "tauri-app", t: "dir", c: "#e0904f", lock: true }, { n: "invoice-march.pdf", t: "pdf", c: "#9fd2ff" }, { n: "Screenshot 22-25-44.png", t: "png", c: "#ff9fbf" },
+  { n: "logo-final-v3.fig", t: "fig", c: "#c9a6ff" }, { n: "photos-backup.zip", t: "zip", c: "#ffb27a" }, { n: "notes.md", t: "md", c: "#9fd2ff" },
+  { n: "FlutterApp", t: "dir", c: "#4fc3f7", lock: true }, { n: "ubuntu-24.04.iso", t: "iso", c: "#ffd36b" }, { n: "Untitled 2.xlsx", t: "xls", c: "#9fd2ff" },
+  { n: "query.sql", t: "sql", c: "#93e394" }, { n: "Screenshot 09-12-01.png", t: "png", c: "#ff9fbf" }, { n: "brand-kit.zip", t: "zip", c: "#ffb27a" },
+  { n: "contract.pdf", t: "pdf", c: "#9fd2ff" }, { n: "IMG_0413.png", t: "png", c: "#ff9fbf" }, { n: "icons.sketch", t: "skt", c: "#c9a6ff" },
+];
+// Deterministic scatter for the "before" side.
+const scatter = mess.map((_, i) => {
+  const a = Math.sin(i * 12.9898) * 43758.5453;
+  const r = a - Math.floor(a);
+  const b = Math.sin(i * 78.233) * 12345.678;
+  const q = b - Math.floor(b);
+  return { x: 4 + (i % 6) * 15.5 + (r - 0.5) * 10, y: 8 + Math.floor(i / 6) * 28 + (q - 0.5) * 14, rot: (r - 0.5) * 22 };
+});
+const folders = [
+  { n: "Documents", sub: "PDFs · Word · Spreadsheets · Notes", k: 6, c: "#9fd2ff" },
+  { n: "Media", sub: "Images · Screenshots", k: 4, c: "#ff9fbf" },
+  { n: "Design", sub: "Figma · Sketch", k: 2, c: "#c9a6ff" },
+  { n: "Archives", sub: "zip", k: 2, c: "#ffb27a" },
+  { n: "Installers", sub: "dmg · iso", k: 2, c: "#ffd36b" },
+  { n: "Code", sub: "Snippets", k: 1, c: "#93e394" },
+];
+---
+
+<section class="act compare-act" id="before-after" data-compare aria-labelledby="ba-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="act-head center">
+      <p class="eyebrow rv">Act five · Magic Folder</p>
+      <h2 id="ba-title" class="h2 split">Before, and after.</h2>
+      <p class="lead rv" style="--d:120ms">
+        Pick a messy folder and see it tidied first, as a plan. Code projects are found first and locked in place. Nothing moves until you approve.
+      </p>
+    </div>
+
+    <div class="ba glass rv" data-ba style="--d:160ms; --pos: 50%">
+      <div class="ba-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono small">~/Downloads</span>
+      </div>
+      <div class="ba-view">
+        <div class="scene before" aria-hidden="true">
+          {mess.map((m, i) => (
+            <div class="file" style={`--x:${scatter[i].x}%;--y:${scatter[i].y}%;--r:${scatter[i].rot}deg;--c:${m.c}`}>
+              <span class={m.t === "dir" ? "ic dir" : "ic"}>{m.t === "dir" ? "" : m.t}{m.lock && <b>🔒</b>}</span>
+              <span class="fn">{m.n}</span>
+            </div>
+          ))}
+          <span class="ba-label">Before · 18 loose items</span>
+        </div>
+        <div class="scene after" aria-hidden="true">
+          <div class="projects">
+            <p class="small">Projects, found first and left where they are</p>
+            <div class="proj-row">
+              <span class="pj" style="--c:#e0904f"><i></i>tauri-app <em>🔒 Git repository</em></span>
+              <span class="pj" style="--c:#4fc3f7"><i></i>FlutterApp <em>🔒 has pubspec.yaml</em></span>
+            </div>
+          </div>
+          <div class="folders">
+            {folders.map((f) => (
+              <div class="fold" style={`--c:${f.c}`}>
+                <span class="tab"></span>
+                <b>{f.n}</b>
+                <small>{f.sub}</small>
+                <em>{f.k} {f.k === 1 ? "item" : "items"}</em>
+              </div>
+            ))}
+          </div>
+          <p class="rename small"><span class="mono">Untitled.docx</span> → <span class="mono">Document 2026-12-04.docx</span> <em>A placeholder name gets one from its kind and date.</em></p>
+          <span class="ba-label right">After · the plan, waiting for your OK</span>
+        </div>
+        <div class="handle" aria-hidden="true"><span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+        </span></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare before and after: slide right to see more of before" data-ba-range />
+      </div>
+    </div>
+    <p class="illus center-note">An illustrative example folder. Magic Folder shows this as a plan; you approve it before anything moves.</p>
+  </div>
+</section>
+
+<style>
+  .compare-act { --s1: #2a4878; --s2: #c89a48; --acc: #f3c97a; }
+  .center-note { text-align: center; margin-top: 18px; }
+  .ba { border-radius: 18px; overflow: hidden; background: rgba(12, 14, 30, 0.75); }
+  .ba-bar { display: flex; align-items: center; gap: 16px; height: 46px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .lights { display: inline-flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .ba-view { position: relative; height: clamp(440px, 46vw, 560px); user-select: none; touch-action: pan-y; }
+  .scene { position: absolute; inset: 0; padding: 24px; }
+  .before { background: radial-gradient(80% 70% at 50% 40%, rgba(120, 60, 60, .18), transparent), #0d0a18; }
+  .after { clip-path: inset(0 0 0 var(--pos)); background: radial-gradient(80% 70% at 50% 40%, rgba(200, 154, 72, .14), transparent), #0b1020; display: grid; align-content: center; gap: 22px; padding: 32px clamp(20px, 5vw, 60px); }
+  .file { position: absolute; left: var(--x); top: var(--y); width: 92px; display: grid; justify-items: center; gap: 6px; transform: rotate(var(--r)); }
+  .ic { position: relative; width: 46px; height: 56px; border-radius: 6px; display: grid; place-items: end center; padding-bottom: 6px; font: 600 9.5px ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; color: #140c26; background: linear-gradient(180deg, #fff, #dfe2ee); box-shadow: 0 6px 16px rgba(0,0,0,.45); clip-path: polygon(0 0, 72% 0, 100% 20%, 100% 100%, 0 100%); }
+  .ic::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 20px; height: 14px; border-radius: 3px; background: var(--c); opacity: .9; }
+  .ic.dir { width: 56px; height: 44px; clip-path: none; border-radius: 4px 8px 8px 8px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 85%, #fff), var(--c)); }
+  .ic.dir::after { display: none; }
+  .ic b { position: absolute; right: -6px; top: -6px; font-size: 13px; }
+  .fn { font-size: 11px; text-align: center; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px #000; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .projects { display: grid; gap: 8px; }
+  .proj-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pj { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); font-size: 14px; font-weight: 600; }
+  .pj i { width: 14px; height: 11px; border-radius: 2px 4px 4px 4px; background: var(--c); }
+  .pj em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--faint); }
+  .folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .fold { position: relative; padding: 16px 14px 12px; border-radius: 4px 12px 12px 12px; display: grid; gap: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, rgba(255,255,255,.04)), rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+  .fold .tab { position: absolute; left: -1px; top: -9px; width: 46px; height: 10px; border-radius: 4px 6px 0 0; background: color-mix(in srgb, var(--c) 35%, #1a1a2e); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-bottom: 0; }
+  .fold b { font-size: 15px; }
+  .fold small { font-size: 12px; color: var(--faint); }
+  .fold em { font-style: normal; font-size: 12px; color: var(--c); margin-top: 4px; }
+  .rename { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+  .rename .mono { color: #fff; font-size: 12.5px; }
+  .rename em { font-style: normal; color: var(--faint); }
+  .ba-label { position: absolute; left: 20px; bottom: 16px; font-size: 14px; font-weight: 600; letter-spacing: -0.016em; color: var(--faint); }
+  .ba-label.right { left: auto; right: 20px; color: var(--acc); }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: linear-gradient(transparent, rgba(255,255,255,.9) 20%, rgba(255,255,255,.9) 80%, transparent); pointer-events: none; }
+  .handle span { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 0 0 6px rgba(255,255,255,.12); transition: transform .3s var(--ease); }
+  .ba-view:hover .handle span { transform: scale(1.06); }
+  .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .ba-view:has(.ba-range:focus-visible) .handle span { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (max-width: 720px) {
+    .folders { grid-template-columns: 1fr 1fr; }
+    .file { width: 70px; }
+    .ic { width: 36px; height: 44px; font-size: 8px; }
+    .fn { font-size: 9.5px; max-width: 70px; }
+    .ba-view { height: 540px; }
+    .after { align-content: start; gap: 14px; padding: 20px 16px 48px; }
+    .folders { gap: 10px; }
+    .fold { padding: 12px 10px 10px; }
+    .fold small, .rename, .pj em { display: none; }
+    .ba-label { font-size: 10.5px; bottom: 12px; left: 12px; }
+    .ba-label.right { right: 12px; }
+    .before .ba-label { display: none; }
+  }
+</style>

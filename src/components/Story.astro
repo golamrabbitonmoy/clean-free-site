@@ -1,0 +1,108 @@
+---
+// Act 1: the reveal. A pinned, scroll-scrubbed scene: a cluttered Mac comes
+// into the light, sorts itself into categories, asks before anything moves,
+// and only then lets the picked clutter dissolve into the Trash.
+import { clearable, fmt, free } from "../lib/demo-mac";
+const beats = [
+  { k: "01", t: "Your Mac, as it feels", d: "Hundreds of things you didn't keep on purpose, piled on top of each other in the dark." },
+  { k: "02", t: "Reveal", d: "Clean Free measures everything on your Mac, and only on your Mac. Every file shows up with a name and a size." },
+  { k: "03", t: "Sort", d: "Everything lands in a plain category. You see where your space went before anything is touched." },
+  { k: "04", t: "Ask", d: "It marks what's safe to lose and says exactly what will happen. Then it waits for you." },
+  { k: "05", t: "Vanish", d: "Only what you picked goes. The rest of your Mac is just as you left it, with room to breathe." },
+];
+---
+
+<section class="story" id="reveal" data-story aria-labelledby="story-title">
+  <div class="stage">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="story-copy">
+      <p class="eyebrow">Act one · The reveal</p>
+      <h2 id="story-title" class="sr">How Clean Free cleans: reveal, sort, ask, vanish</h2>
+      <ol class="beats">
+        {beats.map((b, i) => (
+          <li data-beat={i}>
+            <span class="k">{b.k}</span>
+            <div>
+              <h3 class="h3">{b.t}</h3>
+              <p>{b.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="meter" aria-hidden="true">
+        <span class="small">Free space</span>
+        <b data-free>{fmt(free)} GB</b>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas data-story-canvas role="img" aria-label="Illustration: scattered files light up, sort into categories, and the ones marked safe to clear dissolve into the Trash after a click on Clear."></canvas>
+      <div class="ask glass" data-ask aria-hidden="true">
+        <p class="ask-t">Clear {fmt(clearable)} GB?</p>
+        <p class="ask-d">Caches, build output and mail copies your Mac makes again. Each item says where it goes before anything moves.</p>
+        <div class="ask-b">
+          <span class="btn small ghost">Not now</span>
+          <span class="btn small primary" data-ask-ok><span class="lbl">Clear {fmt(clearable)} GB</span></span>
+        </div>
+      </div>
+      <svg class="cursor" data-cursor width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#140c26" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <p class="illus canvas-note">Illustrative example: a 494 GB Mac.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { position: relative; height: 560vh; --s1: #3a2a8a; --s2: #b0559e; }
+  .stage {
+    position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
+    display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: clamp(16px, 3vw, 48px);
+    padding: 96px var(--gut) 40px; max-width: 1440px; margin: 0 auto;
+  }
+  .story-copy { display: grid; align-content: center; gap: 26px; position: relative; z-index: 2; }
+  .beats { display: grid; gap: 6px; }
+  .beats li {
+    display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 16px; border-radius: 16px;
+    color: rgba(255, 255, 255, 0.58); transition: color 0.6s var(--ease), background 0.6s var(--ease);
+  }
+  .beats li .k { font: 600 12px/1.9 ui-monospace, "SF Mono", Menlo, monospace; color: rgba(255, 255, 255, 0.56); }
+  .beats li h3 { font-size: 19px; letter-spacing: 0.012em; }
+  .beats li p { display: grid; grid-template-rows: 0fr; overflow: hidden; color: var(--muted); font-size: 15px; max-height: 0; opacity: 0; transition: max-height 0.7s var(--ease), opacity 0.5s, margin 0.5s; }
+  .beats li.on { color: #fff; background: rgba(255, 255, 255, 0.04); }
+  .beats li.on .k { color: var(--acc); }
+  .beats li.on p { max-height: 120px; opacity: 1; margin-top: 6px; }
+  .beats li.done { color: rgba(255, 255, 255, 0.72); }
+  .meter { display: flex; align-items: baseline; gap: 12px; padding-left: 16px; }
+  .meter b { font-size: 32px; font-weight: 600; letter-spacing: 0.004em; font-variant-numeric: tabular-nums; }
+
+  .canvas-wrap { position: relative; min-height: 0; }
+  .canvas-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .canvas-note { position: absolute; right: 0; bottom: 0; }
+  .ask {
+    position: absolute; right: 0; top: 4%; width: min(340px, 90%); padding: 20px; border-radius: 18px;
+    transform: translate(0, 12px) scale(0.96); opacity: 0; pointer-events: none; display: grid; gap: 8px;
+    background: rgba(22, 14, 44, 0.82);
+  }
+  .ask-t { font-weight: 600; font-size: 19px; letter-spacing: 0.012em; }
+  .ask-d { color: var(--muted); font-size: 14px; }
+  .ask-b { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .ask-b .btn { box-shadow: none; }
+  .ask-b .pressed { transform: scale(0.94); filter: brightness(0.9); }
+  .cursor { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); z-index: 3; }
+
+  /* Reduce motion: one still picture, no pinning. */
+  .story.still { height: auto; }
+  .story.still .stage { position: relative; height: auto; min-height: 100svh; }
+  .story.still .canvas-wrap { min-height: 520px; }
+  .story.still .cursor { display: none; }
+  .story.still .ask { opacity: 1 !important; transform: none !important; }
+
+  @media (max-width: 900px) {
+    .story { height: 520vh; }
+    .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding-top: 80px; gap: 8px; }
+    .story-copy { align-content: start; gap: 10px; }
+    .beats li { display: none; padding: 10px 12px; }
+    .beats li.on { display: grid; }
+    .beats li.on p { max-height: 160px; }
+    .meter { display: none; }
+    .ask { top: 0; left: 50%; right: auto; translate: -50% 0; }
+  }
+</style>

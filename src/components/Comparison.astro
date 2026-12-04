@@ -1,0 +1,128 @@
+---
+// Clean Free against a typical paid Mac cleaner. Only rows that are clearly
+// true of most paid cleaners; no competitor is named.
+import Icon from "./Icon.astro";
+type Cell = boolean | string;
+const rows: { label: string; us: Cell; them: Cell }[] = [
+  { label: "Price", us: "Free", them: "Paid license or subscription" },
+  { label: "Every tool unlocked", us: true, them: "After you pay" },
+  { label: "Trial limits", us: "None", them: "Usually" },
+  { label: "Account needed", us: "Never", them: "Often" },
+  { label: "Cleans developer projects, checking Git first", us: true, them: "Rarely" },
+  { label: "Watches new files from the menu bar", us: true, them: "Sometimes" },
+  { label: "Updates", us: "Included, automatic", them: "Often tied to the plan" },
+];
+---
+
+<section class="compare section" data-palette="suggestions" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="head center-head">
+      <p class="eyebrow reveal">Compared</p>
+      <h2 id="compare-title" class="h2 reveal" style="--d:60ms">Everything, for nothing.</h2>
+      <p class="lead reveal" style="--d:120ms">Most Mac cleaners charge for the cleaning part. Clean Free doesn't.</p>
+    </div>
+    <div class="table glass reveal" style="--d:160ms">
+      <table>
+        <caption class="sr-only">Clean Free compared with a typical paid Mac cleaner</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            <th scope="col" class="us-h">Clean Free</th>
+            <th scope="col">Typical paid cleaner</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td class="us">
+                  {typeof r.us === "boolean" ? (
+                    <span class:list={["mark", { yes: r.us }]}>
+                      <Icon name={r.us ? "check" : "x"} size={18} />
+                      <span class="sr-only">{r.us ? "Yes" : "No"}</span>
+                    </span>
+                  ) : (
+                    r.us
+                  )}
+                </td>
+                <td class="them">{r.them}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+    margin: 0 auto clamp(32px, 5vw, 48px);
+    text-align: center;
+  }
+  .table {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 8px clamp(8px, 2vw, 20px);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  th,
+  td {
+    padding: 16px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  thead .us-h {
+    color: var(--ta);
+  }
+  tbody th {
+    font-weight: 500;
+  }
+  .us {
+    font-weight: 650;
+    color: #fff;
+  }
+  .them {
+    color: var(--muted);
+  }
+  .mark {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .mark.yes {
+    background: linear-gradient(145deg, var(--ta), var(--tb));
+    color: var(--ink);
+  }
+  @media (max-width: 600px) {
+    table {
+      font-size: 14px;
+    }
+    th,
+    td {
+      padding: 12px 8px;
+    }
+  }
+</style>

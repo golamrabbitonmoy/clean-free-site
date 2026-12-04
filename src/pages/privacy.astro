@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Base
+  title="Privacy · Clean Free"
+  description="Clean Free measures everything on your Mac and keeps it there. No account, no tracking, nothing uploaded."
+  path="/privacy"
+>
+  <Nav home={false} />
+  <main id="main" class="wrap privacy">
+    <p class="eyebrow">Privacy</p>
+    <h1 class="h2">Everything stays on your Mac.</h1>
+    <p class="lead">Short version: Clean Free has no account, no analytics and no tracking, and it never uploads your files or what it finds.</p>
+
+    <h2 class="h3">What Clean Free looks at</h2>
+    <p>
+      To show where your storage went, Clean Free reads file and folder details on your Mac: names, sizes, dates and locations.
+      Storage Guardian reads only file details, never what's inside a file. All of this is worked out on your Mac and stays there.
+    </p>
+
+    <h2 class="h3">When it goes online</h2>
+    <ul>
+      <li>
+        <b>Checking for updates.</b> A few seconds after it opens and every few hours after that, Clean Free downloads a small file from
+        GitHub that says what the newest version is. If you choose to update, it downloads the new version from GitHub, too.
+      </li>
+      <li>
+        <b>Developer tool's Git features, only if you use them.</b> To tell which repositories are yours, or to put a project online
+        when you ask, it uses Git and GitHub's or GitLab's own command-line tools, signed in as you, and talks only to the place you
+        choose.
+      </li>
+    </ul>
+    <p>Nothing else is sent anywhere. There's no telemetry, crash reporting or usage tracking.</p>
+
+    <h2 class="h3">Permissions</h2>
+    <p>
+      Full Disk Access is optional. It lets Clean Free measure folders macOS keeps private, like Mail and the Trash, so its numbers are
+      complete. Clean Free may also ask to control Finder (to empty the Trash) and to send notifications (for Storage Guardian). You can
+      turn any of these off in System Settings → Privacy &amp; Security.
+    </p>
+
+    <h2 class="h3">This website</h2>
+    <p>This site doesn't use cookies, analytics or trackers. The download comes straight from GitHub Releases.</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .privacy {
+    display: grid;
+    gap: 18px;
+    max-width: 760px;
+    padding-top: clamp(120px, 14vw, 160px);
+    padding-bottom: clamp(64px, 9vw, 110px);
+  }
+  .privacy .h3 {
+    margin-top: 22px;
+  }
+  .privacy p,
+  .privacy li {
+    color: var(--muted);
+  }
+  .privacy ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  b {
+    color: #fff;
+    font-weight: 600;
+  }
+</style>

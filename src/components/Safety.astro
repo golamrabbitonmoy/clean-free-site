@@ -1,0 +1,82 @@
+---
+import Icon from "./Icon.astro";
+const items = [
+  { icon: "check", title: "You decide, every time", text: "Every action shows exactly what it will do and waits for your OK. Nothing runs on its own." },
+  { icon: "trash", title: "The Trash comes first", text: "Files go to the Trash, so you can put them back. Emptying the Trash is its own step, and it asks first." },
+  { icon: "shield", title: "Some things are never removed", text: "Source code, Git data, Xcode archives, Docker volumes, macOS system folders and apps that come with macOS stay where they are." },
+  { icon: "git", title: "Git gets a say", text: "Before clearing a folder inside a code project, Clean Free asks Git whether it tracks anything there, and leaves it alone if it does." },
+  { icon: "lock", title: "Matched, never guessed", text: "An app's leftovers are matched by its exact name or id. Files that belong to apps, libraries or projects are locked." },
+  { icon: "list", title: "A log of what it did", text: "Changes made from the Developer tools are written down, so you can always look back." },
+] as const;
+---
+
+<section class="safety section" id="safety" data-palette="health" aria-labelledby="safety-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow reveal">Careful with your files</p>
+      <h2 id="safety-title" class="h2 reveal" style="--d:60ms">Built to be trusted with your Mac.</h2>
+      <p class="lead reveal" style="--d:120ms">A cleaner is only useful if you can trust it. Here's how Clean Free keeps your files safe.</p>
+    </div>
+    <div class="grid">
+      {
+        items.map((it, i) => (
+          <article class="item glass reveal" style={`--d:${(i % 3) * 80}ms`}>
+            <span class="glyph">
+              <Icon name={it.icon} size={20} />
+            </span>
+            <h3>{it.title}</h3>
+            <p class="muted">{it.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    max-width: 680px;
+    margin-bottom: clamp(32px, 5vw, 52px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .item {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 24px;
+  }
+  .glyph {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--ta), var(--tb));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .item p {
+    font-size: 15px;
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+// Act two: the living jar (Storage Intelligence's centrepiece, in 3D).
+import { layers, fmt, free } from "../lib/demo-mac";
+const top = [...layers].reverse();
+---
+
+<section class="act jar-act" id="jar" data-jar aria-labelledby="jar-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap jar-grid">
+    <div class="jar-stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="jar-tip" data-jar-tip aria-hidden="true"></div>
+      <div class="jar-fallback" aria-hidden="true"></div>
+    </div>
+    <div class="jar-copy">
+      <p class="eyebrow rv">Act two · Storage Intelligence</p>
+      <h2 id="jar-title" class="h2 split">Your whole disk, in one jar.</h2>
+      <p class="lead rv" style="--d:120ms">
+        Every byte counted once, in one of nine plain categories, each layer as tall as its real share. Point at a layer to read it.
+        What's safe to clear glitters.
+      </p>
+      <div class="seg rv" role="group" aria-label="Jar state" style="--d:180ms">
+        <button type="button" data-state="today" aria-pressed="true">Today</button>
+        <button type="button" data-state="after" aria-pressed="false">After you clear</button>
+      </div>
+      <ul class="legend rv" style="--d:240ms" aria-label="Categories, top to bottom">
+        {top.map((l) => (
+          <li>
+            <button type="button" data-layer={l.id} aria-pressed="false" style={`--c:${l.color}`}>
+              <i></i><span>{l.label}</span><b>{fmt(l.gb)} GB</b>
+              {"clear" in l && <em>{fmt(l.clear)} GB safe to clear</em>}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="free rv" style="--d:300ms"><span class="small">Free space</span> <b data-jar-free>{fmt(free)} GB</b></p>
+      <p class="illus">An example 494 GB Mac. Sand is drawn to scale; the free space is the air on top.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .jar-act { --s1: #6b4a1e; --s2: #c89a48; --acc: #f3c97a; overflow: hidden; }
+  .jar-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .jar-stage { position: relative; aspect-ratio: 1 / 1.08; }
+  .jar-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .jar-stage::before {
+    content: ""; position: absolute; left: 18%; right: 18%; bottom: 6%; height: 10%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(243, 201, 122, 0.22), transparent); filter: blur(6px);
+  }
+  .jar-tip {
+    position: absolute; left: 0; top: 0; width: 250px; padding: 12px 14px; border-radius: 14px; pointer-events: none;
+    display: grid; gap: 4px; font-size: 13px; color: var(--muted);
+    background: rgba(14, 9, 26, 0.82); border: 1px solid var(--line); box-shadow: 0 20px 40px -20px #000;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    opacity: 0; transition: opacity 0.25s, transform 0.18s var(--ease);
+  }
+  .jar-tip.on { opacity: 1; }
+  .jar-tip :global(b) { color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .jar-tip :global(i) { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .jar-tip :global(.v) { color: #fff; font-size: 24px; font-weight: 600; letter-spacing: 0.009em; }
+  .jar-tip :global(.tag) { justify-self: start; margin-top: 4px; }
+  .jar-copy { display: grid; gap: 22px; }
+  .seg { display: inline-flex; justify-self: start; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .seg button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background .35s var(--ease), color .35s; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+  .legend { display: flex; flex-direction: column; gap: 2px; }
+  .legend button {
+    width: 100%; display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 4px 12px; text-align: left;
+    padding: 9px 12px; border-radius: 12px; border: 1px solid transparent; background: transparent; font-size: 15px; color: var(--muted);
+    transition: background .25s, border-color .25s, color .25s;
+  }
+  .legend button:hover, .legend button:focus-visible, .legend button[aria-pressed="true"] { background: rgba(255,255,255,.05); border-color: var(--line); color: #fff; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 70%, transparent); }
+  .legend b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .legend em { grid-column: 2 / 4; font-style: normal; font-size: 12px; color: #8ff0c0; }
+  .free { display: flex; align-items: baseline; gap: 12px; }
+  .free b { font-size: 34px; font-weight: 600; letter-spacing: 0.004em; font-variant-numeric: tabular-nums; }
+  .no-webgl .jar-fallback {
+    position: absolute; inset: 10% 25%; border-radius: 40px 40px 60px 60px; border: 1px solid var(--line-strong);
+    background: linear-gradient(to top, #8b8fa8 0 8%, #5aa9ff 8% 27%, #b98cff 27% 51%, #ffb35c 51% 71%, #4fd1c5 71% 83%, #7fb8d6 83% 86%, #ff8fa3 86% 88%, transparent 88%);
+    opacity: .7;
+  }
+  @media (max-width: 900px) {
+    .jar-grid { grid-template-columns: 1fr; }
+    .jar-stage { max-width: 460px; width: 100%; margin: 0 auto; }
+    .jar-tip { width: 210px; }
+  }
+</style>

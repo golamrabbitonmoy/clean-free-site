@@ -1,0 +1,200 @@
+---
+// Act three: the developer as magician. An interactive workspace: a project
+// tree, a terminal that shows exactly what Clean Free checks, and a review
+// where nothing goes until you click. Items, sizes and notes are from the
+// app's own demo data (shop-web, a Next.js project idle for 140 days).
+const tree = [
+  { id: "src", name: "src/", size: "48 MB", kind: "never", note: "Your code. Tracked by Git." },
+  { id: "git", name: ".git/", size: "38 MB", kind: "never", note: "Your history. Never touched." },
+  { id: "untracked", name: "6 untracked files", size: "", kind: "never", note: "Not committed yet. Shown, never touched." },
+  { id: "next", name: ".next/", size: "320 MB", kind: "safe", note: "Next.js build output. next build re-creates it." },
+  { id: "nm", name: "node_modules/", size: "1.7 GB", kind: "review", note: "Installed packages. npm install puts them back." },
+  { id: "pkg", name: "package.json", size: "2 KB", kind: "never", note: "" },
+];
+const tools = [
+  { name: "Xcode · DerivedData", size: "7.6 GB", kind: "safe", run: "Build products, intermediates and indexes. Xcode rebuilds them on the next build." },
+  { name: "3 unavailable simulators", size: "4.1 GB", kind: "safe", run: "xcrun simctl delete unavailable" },
+  { name: "Gradle caches", size: "9.6 GB", kind: "safe", run: "Downloaded dependencies and build caches. Gradle downloads them again on the next build." },
+  { name: "npm cache", size: "7.1 GB", kind: "safe", run: "Packages npm downloaded. npm downloads them again when needed." },
+  { name: "Docker build cache", size: "2.9 GB", kind: "safe", run: "docker builder prune -f" },
+  { name: "Docker volumes", size: "3.3 GB", kind: "never", run: "Volumes hold databases. Clean Free never removes them." },
+  { name: "Xcode archives", size: "2.3 GB", kind: "never", run: "Needed to symbolicate crash reports. Never deleted." },
+];
+---
+
+<section class="act dev-act" id="developer" data-dev aria-labelledby="dev-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="act-head center">
+      <p class="eyebrow rv">Act three · For developers</p>
+      <h2 id="dev-title" class="h2 split">A little magic for your&nbsp;~/Dev.</h2>
+      <p class="lead rv" style="--d:120ms">
+        Clean Free finds every project and what it built, asks Git before it touches a folder, and tells you exactly what runs. Then it waits.
+      </p>
+    </div>
+
+    <div class="ws glass rv" data-ws style="--d:160ms">
+      <div class="ws-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ws-tabs" role="tablist" aria-label="Developer views">
+          <button role="tab" aria-selected="true" data-tab="projects" id="tab-projects" aria-controls="pane-projects">Projects</button>
+          <button role="tab" aria-selected="false" data-tab="tools" id="tab-tools" aria-controls="pane-tools" tabindex="-1">Tools</button>
+        </div>
+        <span class="ws-title mono">~/Dev/shop-web</span>
+      </div>
+
+      <div class="ws-body">
+        <div class="pane" id="pane-projects" role="tabpanel" aria-labelledby="tab-projects" data-pane="projects">
+          <div class="proj">
+            <div class="proj-head">
+              <span class="proj-ico" aria-hidden="true">▲</span>
+              <div>
+                <b>shop-web</b>
+                <span class="small">Next.js · main · 2 commits ahead · idle 140 days</span>
+              </div>
+            </div>
+            <ul class="tree" data-tree>
+              {tree.map((t) => (
+                <li data-row={t.id} data-kind={t.kind}>
+                  <span class="ico" aria-hidden="true">{t.id === "untracked" ? "◌" : t.name.endsWith("/") ? "▸" : "·"}</span>
+                  <span class="nm mono">{t.name}</span>
+                  <span class="sz">{t.size}</span>
+                  <span class={`tag ${t.kind}`}>{t.kind === "never" ? "Never" : t.kind === "safe" ? "Safe" : "Review"}</span>
+                  {t.note && <span class="note">{t.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="side">
+            <div class="term" aria-live="polite">
+              <div class="term-head"><span class="mono small">What Clean Free checks</span></div>
+              <pre class="mono" data-term></pre>
+            </div>
+            <div class="rev-panel" data-review>
+              <p class="review-t">Review</p>
+              <label class="pick">
+                <input type="checkbox" data-pick="next" checked />
+                <span><b class="mono">.next/</b> <em>320 MB</em><small>Cleared. <code>next build</code> re-creates it.</small></span>
+              </label>
+              <label class="pick">
+                <input type="checkbox" data-pick="nm" checked />
+                <span><b class="mono">node_modules/</b> <em>1.7 GB</em><small>To the Trash. <code>npm install</code> puts it back.</small></span>
+              </label>
+              <div class="review-go">
+                <span class="small" data-review-note>Nothing moves until you click.</span>
+                <button class="btn primary small" type="button" data-go data-magnetic="0.2"><span class="lbl" data-go-label>Clear 2.0 GB</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-tools" role="tabpanel" aria-labelledby="tab-tools" data-pane="tools" hidden>
+          <ul class="tools">
+            {tools.map((t) => (
+              <li>
+                <button type="button" data-tool={t.run} data-kind={t.kind}>
+                  <span class="nm">{t.name}</span>
+                  <span class="sz">{t.size}</span>
+                  <span class={`tag ${t.kind}`}>{t.kind === "never" ? "Never" : "Safe"}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div class="term tools-term">
+            <div class="term-head"><span class="mono small">Exactly what runs</span></div>
+            <pre class="mono" data-tool-term>Pick a tool to see exactly what Clean Free would do.</pre>
+          </div>
+        </div>
+      </div>
+      <canvas class="fx" data-fx aria-hidden="true"></canvas>
+      <div class="ws-trash" data-ws-trash aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+        <span>Trash</span>
+      </div>
+    </div>
+
+    <ul class="dev-facts">
+      <li class="rv"><b>Git gets a say.</b> Before clearing a folder inside a project, it runs <code>git ls-files</code> on it, and leaves the folder alone if Git tracks anything there.</li>
+      <li class="rv" style="--d:80ms"><b>Some things are never removed.</b> Source code, Git data, Xcode archives and Docker volumes.</li>
+      <li class="rv" style="--d:160ms"><b>Written down.</b> Every action lands in "What Clean Free did", a log you can read.</li>
+      <li class="rv" style="--d:240ms"><b>Not in Git yet?</b> It lists projects that aren't in Git or on your GitHub, and puts one there step by step.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dev-act { --s1: #263592; --s2: #0fa6b8; --acc: #7fd8ff; }
+  .ws { position: relative; overflow: hidden; border-radius: 18px; background: rgba(12, 12, 30, 0.72); }
+  .ws-bar { display: flex; align-items: center; gap: 16px; height: 50px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+  .lights { display: inline-flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .ws-tabs { display: inline-flex; padding: 3px; border-radius: 9px; background: rgba(255,255,255,.06); }
+  .ws-tabs button { border: 0; background: transparent; padding: 5px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .ws-tabs button[aria-selected="true"] { background: rgba(255,255,255,.14); color: #fff; }
+  .ws-title { margin-left: auto; font-size: 12px; color: var(--faint); }
+  .ws-body { padding: 20px; }
+  .pane[data-pane="projects"] { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+  .pane[hidden] { display: none !important; }
+  .proj-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .proj-head b { display: block; font-size: 17px; }
+  .proj-ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(135deg, #1d1d2b, #000); border: 1px solid var(--line); font-size: 14px; }
+  .tree { display: grid; gap: 4px; }
+  .tree li {
+    position: relative; display: grid; grid-template-columns: 18px 1fr auto auto; gap: 2px 10px; align-items: center;
+    padding: 9px 12px; border-radius: 10px; border: 1px solid transparent;
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), background 0.4s, border-color 0.4s, max-height 0.6s var(--ease), padding 0.6s var(--ease);
+    max-height: 90px;
+  }
+  .tree li .ico { color: var(--faint); font-size: 12px; }
+  .tree li .nm { font-size: 13.5px; }
+  .tree li .sz { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tree li .note { grid-column: 2 / -1; font-size: 12px; color: var(--faint); }
+  .tree li .tag { opacity: 0; transform: translateX(6px); transition: opacity 0.4s, transform 0.4s var(--ease); }
+  .tree li.checked .tag { opacity: 1; transform: none; }
+  .tree li.lit { background: rgba(255,255,255,.04); border-color: var(--line); }
+  .tree li.lit[data-kind="safe"], .tree li.lit[data-kind="review"] { background: rgba(127,216,255,.06); border-color: rgba(127,216,255,.2); }
+  .tree li.gone { opacity: 0; transform: translateX(14px) scale(0.98); max-height: 0; padding-block: 0; border-color: transparent; }
+  .side { display: grid; gap: 14px; align-content: start; }
+  .term { border-radius: 12px; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--line); overflow: hidden; }
+  .term-head { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .term pre { margin: 0; padding: 12px 14px; min-height: 196px; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; color: #cfd6ff; }
+  .term pre :global(.c) { color: #7fd8ff; }
+  .term pre :global(.g) { color: #8ff0c0; }
+  .term pre :global(.y) { color: #ffd38a; }
+  .term pre :global(.m) { color: var(--faint); }
+  .term pre :global(.cur) { display: inline-block; width: 7px; height: 14px; background: #cfd6ff; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .rev-panel { padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); display: grid; gap: 10px; transition: opacity .5s; }
+  .rev-panel.waiting { opacity: 0.35; pointer-events: none; }
+  .rev-panel.done .pick { display: none; }
+  .review-t { font-size: 14px; font-weight: 600; letter-spacing: -0.016em; color: var(--muted); }
+  .pick { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; cursor: pointer; font-size: 14px; }
+  .pick input { margin-top: 3px; accent-color: #7fd8ff; width: 16px; height: 16px; }
+  .pick em { font-style: normal; color: var(--muted); margin-left: 6px; }
+  .pick small { display: block; color: var(--faint); font-size: 12.5px; }
+  .pick code { color: #cfd6ff; }
+  .review-go { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+  .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ws-trash { position: absolute; right: 18px; bottom: 16px; display: grid; justify-items: center; gap: 2px; font-size: 10.5px; color: var(--faint); transition: transform .3s var(--ease), color .3s; }
+  .ws-trash.bump { transform: scale(1.15); color: #fff; }
+  .tools { display: grid; gap: 4px; margin-bottom: 16px; }
+  .tools button { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 10px; border: 1px solid transparent; background: transparent; text-align: left; font-size: 14px; }
+  .tools button:hover, .tools button:focus-visible, .tools button[aria-pressed="true"] { background: rgba(255,255,255,.05); border-color: var(--line); }
+  .tools .sz { color: var(--muted); font-size: 13px; }
+  .tools-term pre { min-height: 70px; }
+  .dev-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 36px; }
+  .dev-facts li { font-size: 14px; color: var(--muted); }
+  .dev-facts b { display: block; color: #fff; margin-bottom: 4px; font-size: 15px; }
+  .dev-facts code { color: #cfd6ff; font-size: 13px; }
+  @media (max-width: 900px) {
+    .pane[data-pane="projects"] { grid-template-columns: 1fr; }
+    .dev-facts { grid-template-columns: 1fr 1fr; }
+    .ws-title { display: none; }
+    .ws-body { padding: 14px; }
+  }
+  @media (max-width: 520px) { .dev-facts { grid-template-columns: 1fr; } .tree li { grid-template-columns: 14px 1fr auto; } .tree li .tag { grid-column: 2; justify-self: start; } }
+  @media (prefers-reduced-motion: reduce) { .term pre :global(.cur) { animation: none; } }
+</style>

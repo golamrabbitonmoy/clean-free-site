@@ -1,0 +1,371 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import icon from "../assets/app-icon.png";
+import { links } from "../lib/release";
+
+const fix = `xattr -cr "/Applications/Clean Free.app"`;
+---
+
+<section class="install section" id="install" data-palette="uninstaller" aria-labelledby="install-title">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow reveal">Install</p>
+      <h2 id="install-title" class="h2 reveal" style="--d:60ms">Three steps, one honest extra click.</h2>
+      <p class="lead reveal" style="--d:120ms">
+        Clean Free isn't notarized by Apple yet. Notarizing costs a yearly fee, and Clean Free is free. So the first time you open
+        it, macOS asks you to confirm. Here's exactly what you'll see.
+      </p>
+    </div>
+
+    <ol class="steps">
+      <li class="step glass reveal">
+        <span class="n">1</span>
+        <h3>Drag it into Applications</h3>
+        <p class="muted">Download <b>Clean-Free.dmg</b>, open it, and drag Clean Free onto the Applications folder.</p>
+        <div class="art dmg" aria-hidden="true">
+          <span class="app"><Image src={icon} alt="" width={56} height={56} /><small>Clean Free</small></span>
+          <span class="arrow"><Icon name="arrow" size={22} /></span>
+          <span class="folder"><i></i><small>Applications</small></span>
+        </div>
+      </li>
+
+      <li class="step glass reveal" style="--d:90ms">
+        <span class="n">2</span>
+        <h3>Open it, then click Open Anyway</h3>
+        <p class="muted">
+          macOS says it couldn't check the app. Click <b>Done</b>, then open <b>System Settings → Privacy &amp; Security</b>, scroll down
+          and click <b>Open Anyway</b>.
+        </p>
+        <div class="art settings" aria-hidden="true">
+          <span class="s-title">Security</span>
+          <span class="s-row">
+            <span>“Clean Free” was blocked to protect your Mac.</span>
+            <span class="s-btn">Open Anyway</span>
+          </span>
+        </div>
+      </li>
+
+      <li class="step glass reveal" style="--d:180ms">
+        <span class="n">3</span>
+        <h3>That's it, for good</h3>
+        <p class="muted">You only do this once. From then on Clean Free updates itself and tells you when a new version is ready.</p>
+        <div class="art update" aria-hidden="true">
+          <span class="u-head">
+            <span class="u-glyph"><Icon name="download" size={14} /></span>
+            <span><b>Clean Free 0.3.0 is ready</b><small>You have 0.2.0</small></span>
+          </span>
+          <span class="u-actions"><span>Later</span><span class="u-btn">Update now</span></span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="more">
+      <details class="glass reveal">
+        <summary>
+          <span>If macOS says the app is “damaged”</span>
+          <Icon name="chevron" size={18} />
+        </summary>
+        <div class="body">
+          <p class="muted">
+            That's macOS being extra cautious with an app downloaded from the internet that isn't notarized. Open Terminal, paste this
+            line and press Return, then open Clean Free again:
+          </p>
+          <div class="code">
+            <code>{fix}</code>
+            <button class="btn small" type="button" data-copy={fix}>
+              <Icon name="copy" size={15} /><span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <p class="muted small">It removes the “downloaded from the internet” mark from Clean Free only.</p>
+        </div>
+      </details>
+      <details class="glass reveal" style="--d:80ms">
+        <summary>
+          <span>Why it asks for Full Disk Access</span>
+          <Icon name="chevron" size={18} />
+        </summary>
+        <div class="body">
+          <p class="muted">
+            macOS keeps some folders private, like Mail, Messages, Safari and the Trash, until you let an app in. With Full Disk Access,
+            Clean Free can measure everything, so its numbers are complete. It only measures files, and nothing leaves your Mac. You
+            can skip it and turn it on later in <b>System Settings → Privacy &amp; Security → Full Disk Access</b>.
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <p class="again reveal">
+      <a class="btn primary" href={links.download} data-download>
+        <Icon name="download" size={18} /> Download Clean-Free.dmg
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+    margin-bottom: clamp(32px, 5vw, 52px);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px 24px;
+  }
+  .n {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    font-size: 15px;
+  }
+  b {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* little illustrations, in the system's own light look */
+  .art {
+    margin-top: auto;
+    padding-top: 16px;
+    min-height: 136px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dmg {
+    gap: 14px;
+  }
+  .dmg .app,
+  .dmg .folder {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dmg small {
+    font-size: 12px;
+  }
+  .dmg img {
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    animation: drag 3.2s var(--spring) infinite;
+  }
+  .folder i {
+    position: relative;
+    width: 62px;
+    height: 48px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #6cc4ff, #2f8be6);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  .folder i::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 26px;
+    height: 10px;
+    border-radius: 4px 4px 0 0;
+    background: #58b4f5;
+  }
+  .arrow {
+    color: var(--faint);
+  }
+  @keyframes drag {
+    0%,
+    15% {
+      transform: none;
+    }
+    55%,
+    70% {
+      transform: translateX(118px) scale(0.8);
+      opacity: 0.5;
+    }
+    71% {
+      opacity: 0;
+    }
+    85%,
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .settings {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+  }
+  .s-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .s-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1d1f;
+    font-size: 12px;
+    line-height: 1.35;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+  .s-btn {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 0 0 3px rgba(10, 132, 255, 0.45);
+    font-weight: 500;
+  }
+
+  .update {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    margin-top: auto;
+    min-height: 0;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: linear-gradient(165deg, rgba(40, 30, 90, 0.9), rgba(14, 10, 30, 0.9));
+  }
+  .u-head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .u-head small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .u-glyph {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #b39dff, #3fc6dc);
+  }
+  .u-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .u-btn {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+  }
+  details {
+    padding: 0;
+    border-radius: 14px;
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    flex: none;
+    transition: transform 0.3s var(--spring);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 22px 20px;
+    font-size: 15px;
+  }
+  .small {
+    font-size: 13px;
+  }
+  .code {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    font: 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .again {
+    margin-top: clamp(32px, 5vw, 48px);
+    text-align: center;
+  }
+  @media (max-width: 960px) {
+    .steps,
+    .more {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dmg img {
+      animation: none;
+    }
+  }
+</style>

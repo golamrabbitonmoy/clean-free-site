@@ -1,0 +1,59 @@
+---
+import { links, latestRelease, formatDate } from "../lib/release";
+const release = await latestRelease();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<footer class="footer">
+  <div class="wrap inner">
+    <p>
+      <b>Clean Free</b> {release.version}{release.date && <span> · {formatDate(release.date)}</span>}
+    </p>
+    <nav aria-label="Footer">
+      <a href={links.releases}>Release notes</a>
+      <a href={`${base}/privacy`}>Privacy</a>
+      <a href={links.download}>Download</a>
+    </nav>
+    <p class="made">Made for macOS. Everything stays on your Mac.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: 32px 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+  b {
+    color: #fff;
+    font-weight: 650;
+  }
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .made {
+    margin-left: auto;
+    color: var(--faint);
+  }
+  @media (max-width: 640px) {
+    .made {
+      margin-left: 0;
+    }
+  }
+</style>

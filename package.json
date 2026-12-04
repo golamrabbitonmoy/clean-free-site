@@ -1,0 +1,22 @@
+{
+  "name": "clean-free-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4322",
+    "screens": "node tools/capture-screens.mjs src/assets/screens && node tools/capture-results.mjs src/assets/screens",
+    "og-image": "node tools/og-image.mjs public/og.png"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "sharp": "0.35.5",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "puppeteer-core": "25.17.0"
+  }
+}

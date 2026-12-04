@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+const items = [
+  { icon: "gift", title: "Free, for real.", text: "No trial, no subscription, no account, no “upgrade to clean”. Every tool is yours." },
+  { icon: "lock", title: "Stays on your Mac.", text: "Everything is measured on this Mac. Nothing is uploaded, and nothing tracks you." },
+  { icon: "shield", title: "Nothing goes without your OK.", text: "It shows exactly what it will do, then waits. Files go to the Trash first." },
+] as const;
+---
+
+<section class="promises section" data-palette="overview" aria-label="Three promises">
+  <div class="wrap grid">
+    {
+      items.map((it, i) => (
+        <article class="card glass reveal" style={`--d:${i * 90}ms`}>
+          <span class="glyph">
+            <Icon name={it.icon} size={22} />
+          </span>
+          <h2 class="h3">{it.title}</h2>
+          <p class="muted">{it.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Straight after the hero: less air above and below than a full act. */
+  .promises.section { padding-block: clamp(24px, 4vw, 48px) clamp(64px, 9vw, 110px); }
+  .promises {
+    padding-top: clamp(96px, 12vw, 150px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px 28px;
+  }
+  .glyph {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, var(--ta), var(--tb));
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--tb) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

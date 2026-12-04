@@ -1,0 +1,278 @@
+---
+// Act four: try it. Small working demos of four tools, built from the app's
+// own wording and demo data. Each one asks before anything moves, like the
+// app. Numbers are an example Mac.
+const tabs = [
+  { id: "explorer", name: "Space Explorer", line: "Walk your disk as planets.", color: "#ff93b3", s1: "#70267c", s2: "#de5279" },
+  { id: "large", name: "Large Files", line: "The biggest files, with advice on each.", color: "#ffc66e", s1: "#962f30", s2: "#ec853a" },
+  { id: "dups", name: "Duplicates", line: "Copies of Mail attachments, one always kept.", color: "#8fe3f0", s1: "#14607a", s2: "#d4795a" },
+  { id: "cleanup", name: "Cleanup", line: "Caches, logs and leftovers safe to clear.", color: "#93e394", s1: "#0e7563", s2: "#63b96a" },
+];
+const files = [
+  { id: "iso", name: "ubuntu-24.04.iso", where: "~/Downloads", gb: 6.1, rec: "An installer or disk image. Not needed once installed.", pick: true },
+  { id: "dmg", name: "Xcode_16.dmg", where: "~/Downloads", gb: 4.1, rec: "An installer or disk image. Not needed once installed.", pick: true },
+  { id: "zip", name: "photos-backup.zip", where: "~/Downloads", gb: 2.6, rec: "An archive. Safe to delete if you've already unpacked it.", pick: false },
+  { id: "mov", name: "Screen Recording 2026-04-02.mov", where: "~/Desktop", gb: 1.3, rec: "A screen recording or screenshot.", pick: false },
+  { id: "raw", name: "Docker.raw", where: "~/Library/Containers", gb: 18.0, rec: "App data. To remove it, uninstall the app it belongs to.", lock: true },
+];
+const dups = [
+  { name: "Contract_final.pdf", size: "24 MB", copies: ["From Dana · Mar 3", "From Dana · Mar 3 (forwarded)", "From Legal · Mar 4"], hue: 205 },
+  { name: "IMG_2231.jpg", size: "11 MB", copies: ["Family · Jun 12", "Family · Jun 12 (reply)"], hue: 30 },
+  { name: "Q3-review.key", size: "180 MB", copies: ["Team · Oct 2", "Team · Oct 2 (re: notes)", "You · Oct 3"], hue: 280 },
+];
+const clean = [
+  { id: "appc", name: "App caches", gb: 5.2, color: "#93e394" },
+  { id: "dd", name: "Xcode DerivedData", gb: 3.3, color: "#7fd8ff" },
+  { id: "brow", name: "Browser caches", gb: 2.6, color: "#c9b8ff" },
+  { id: "logs", name: "Logs", gb: 1.4, color: "#ffd38a" },
+  { id: "left", name: "Leftovers from removed apps", gb: 1.1, color: "#ff93b3" },
+  { id: "tmp", name: "Temporary files", gb: 0.8, color: "#8fe3f0" },
+];
+---
+
+<section class="act demos-act" id="try" data-demos aria-labelledby="try-title">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="act-head center">
+      <p class="eyebrow rv">Act four · Try it</p>
+      <h2 id="try-title" class="h2 split">Don't take our word for it.</h2>
+      <p class="lead rv" style="--d:120ms">Four tools, working in your browser with an example Mac. Click around; nothing here touches your files.</p>
+    </div>
+
+    <div class="demo-shell glass rv" style="--d:160ms">
+      <div class="demo-tabs" role="tablist" aria-label="Tools to try">
+        {tabs.map((t, i) => (
+          <button role="tab" id={`dt-${t.id}`} aria-controls={`dp-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
+            data-demo-tab={t.id} data-s1={t.s1} data-s2={t.s2} data-acc={t.color} style={`--c:${t.color}`}>
+            <i aria-hidden="true"></i>
+            <span><b>{t.name}</b><small>{t.line}</small></span>
+          </button>
+        ))}
+      </div>
+
+      <div class="demo-panes">
+        <!-- Space Explorer -->
+        <div class="dpane" role="tabpanel" id="dp-explorer" aria-labelledby="dt-explorer" data-demo="explorer">
+          <div class="ex">
+            <div class="ex-stage" data-ex-stage>
+              <div class="ex-sys" data-ex-sys></div>
+            </div>
+            <div class="ex-side">
+              <nav class="crumbs" aria-label="Folder path" data-ex-crumbs></nav>
+              <ul class="ex-list" data-ex-list></ul>
+              <p class="small">Click a planet (or a row) to fly inside. Folders macOS relies on sit in a force field.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large Files -->
+        <div class="dpane" role="tabpanel" id="dp-large" aria-labelledby="dt-large" data-demo="large" hidden>
+          <ul class="lf" data-lf>
+            {files.map((f) => (
+              <li data-file={f.id} data-gb={f.gb} class:list={[{ locked: f.lock }]}>
+                <label>
+                  <input type="checkbox" checked={!!f.pick} disabled={!!f.lock} aria-label={`Pick ${f.name}`} />
+                  <span class="lf-ico" aria-hidden="true">{f.lock ? "🔒" : f.name.split(".").pop()}</span>
+                  <span class="lf-main">
+                    <b>{f.name}</b>
+                    <small>{f.where} · {f.rec}</small>
+                    <span class="lf-bar"><i style={`--w:${(f.gb / 18) * 100}%`}></i></span>
+                  </span>
+                  <span class="lf-gb">{f.gb.toFixed(1)} GB</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <div class="demo-foot">
+            <span class="small" data-lf-note>Files go to the Trash, so you can put them back until you empty it.</span>
+            <button class="btn primary small" type="button" data-lf-go><span class="lbl" data-lf-label>Move 10.2 GB to the Trash</span></button>
+          </div>
+        </div>
+
+        <!-- Duplicates -->
+        <div class="dpane" role="tabpanel" id="dp-dups" aria-labelledby="dt-dups" data-demo="dups" hidden>
+          <p class="dups-intro small">Same file, attached again and again. Pick the copy to keep; the rest can go. One copy always stays.</p>
+          <div class="dups" data-dups>
+            {dups.map((d, gi) => (
+              <fieldset class="dgroup" data-group={gi}>
+                <legend><b>{d.name}</b> <span class="small">{d.size} each · {d.copies.length} copies</span></legend>
+                <div class="dcards">
+                  {d.copies.map((c, ci) => (
+                    <label class="dcard" style={`--h:${d.hue + ci * 6}`}>
+                      <input type="radio" name={`keep-${gi}`} checked={ci === 0} />
+                      <span class="thumb" aria-hidden="true"></span>
+                      <span class="dmeta"><b>{c}</b><em data-fate>{ci === 0 ? "Keep" : "Can go"}</em></span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+          <div class="demo-foot">
+            <span class="small" data-dups-note>Storage Intelligence also flags likely duplicates elsewhere: same size, same sampled content.</span>
+            <button class="btn primary small" type="button" data-dups-go><span class="lbl" data-dups-label>Clear 418 MB of copies</span></button>
+          </div>
+        </div>
+
+        <!-- Cleanup -->
+        <div class="dpane" role="tabpanel" id="dp-cleanup" aria-labelledby="dt-cleanup" data-demo="cleanup" hidden>
+          <div class="cu">
+            <div class="cu-ring">
+              <svg viewBox="0 0 200 200" data-cu-ring aria-hidden="true"></svg>
+              <div class="cu-num"><b data-cu-num>14.4</b><span data-cu-sub>GB ready to clear</span></div>
+            </div>
+            <ul class="cu-list">
+              {clean.map((c) => (
+                <li>
+                  <label class="sw" style={`--c:${c.color}`}>
+                    <input type="checkbox" role="switch" checked data-cu={c.id} data-gb={c.gb} data-color={c.color} />
+                    <span class="track" aria-hidden="true"><span></span></span>
+                    <span class="cu-name">{c.name}</span>
+                    <span class="cu-gb">{c.gb.toFixed(1)} GB</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="demo-foot">
+            <span class="small" data-cu-note>Everything here is something your Mac makes again when it needs it.</span>
+            <button class="btn primary small" type="button" data-cu-go><span class="lbl" data-cu-label>Clean 14.4 GB</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="illus center-note">Demos use an example Mac. Nothing in your browser can see or change your files.</p>
+  </div>
+</section>
+
+<style>
+  .demos-act { --s1: #70267c; --s2: #de5279; --acc: #ff93b3; transition: --s1 0.9s var(--ease), --s2 0.9s var(--ease), --acc 0.9s; }
+  .center-note { text-align: center; margin-top: 18px; }
+  .demo-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 560px; overflow: hidden; border-radius: 22px; background: rgba(14, 8, 26, 0.7); }
+  .demo-tabs { display: grid; align-content: start; gap: 4px; padding: 14px; border-right: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .demo-tabs button {
+    display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: start; text-align: left; padding: 12px; border-radius: 12px;
+    border: 1px solid transparent; background: transparent; transition: background .3s, border-color .3s;
+  }
+  .demo-tabs button i { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; background: var(--c); box-shadow: 0 0 10px var(--c); opacity: .5; transition: opacity .3s; }
+  .demo-tabs button b { display: block; font-size: 15px; }
+  .demo-tabs button small { display: block; font-size: 12.5px; color: var(--faint); line-height: 1.4; margin-top: 2px; }
+  .demo-tabs button[aria-selected="true"] { background: rgba(255,255,255,.07); border-color: var(--line); }
+  .demo-tabs button[aria-selected="true"] i { opacity: 1; }
+  .demo-panes { position: relative; padding: 22px; display: grid; }
+  .dpane { display: grid; grid-template-rows: 1fr auto; gap: 16px; animation: paneIn .6s var(--ease); }
+  .dpane[hidden] { display: none; }
+  @keyframes paneIn { from { opacity: 0; transform: translateY(10px); } }
+  .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  /* Explorer */
+  .ex { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center; }
+  .ex-stage { position: relative; aspect-ratio: 1; max-height: 470px; width: 100%; overflow: hidden; border-radius: 16px; }
+  .ex-sys { position: absolute; inset: 0; transition: transform .7s var(--ease-io), opacity .5s var(--ease); }
+  .ex-sys.out { opacity: 0; }
+  .ex-sys.in { opacity: 0; transform: scale(.45); }
+  .ex-stage { container-type: size; background: radial-gradient(closest-side, color-mix(in srgb, var(--s1) 30%, transparent), transparent); }
+  .ex-sys :global(.sun) {
+    position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 1cqw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    display: grid; place-content: center; text-align: center; z-index: 2;
+    background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.75), var(--c) 32%, color-mix(in srgb, var(--c) 35%, #120518) 100%);
+    box-shadow: 0 0 calc(var(--s) * 0.8cqw) color-mix(in srgb, var(--c) 60%, transparent), inset -6px -10px 20px rgba(0,0,0,.35);
+  }
+  .ex-sys :global(.sun b) { font-size: clamp(13px, 3.4cqw, 20px); letter-spacing: 0; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .ex-sys :global(.sun span) { font-size: clamp(10px, 2.2cqw, 12px); opacity: .85; }
+  .ex-sys :global(.orbit) {
+    position: absolute; left: 50%; top: 50%; width: calc(var(--o) * 1cqw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.08); rotate: var(--a); animation: spin var(--dur) linear infinite;
+  }
+  .ex-sys :global(.planet) {
+    position: absolute; left: 50%; top: 0; width: calc(var(--p) * 1cqw); aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; background: none;
+    rotate: calc(var(--a) * -1); animation: spin var(--dur) linear infinite reverse; z-index: 3;
+  }
+  .ex-sys :global(.planet[tabindex="-1"]) { cursor: default; }
+  .ex-sys :global(.pl) {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85), var(--c) 30%, color-mix(in srgb, var(--c) 30%, #12051a) 100%);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); transition: transform .35s var(--ease);
+  }
+  .ex-sys :global(.planet:hover .pl), .ex-sys :global(.planet:focus-visible .pl) { transform: scale(1.18); }
+  .ex-sys :global(.planet.lock .pl::after) { content: ""; position: absolute; inset: -30%; border-radius: 50%; border: 1px dashed rgba(201,184,255,.7); box-shadow: 0 0 12px rgba(201,184,255,.35) inset; }
+  .ex-sys :global(.lbl) { position: absolute; left: 50%; top: 100%; translate: -50% 4px; white-space: nowrap; font-size: 10.5px; color: rgba(255,255,255,.8); text-shadow: 0 1px 4px #000; }
+  .ex-sys :global(.lbl em) { font-style: normal; color: var(--faint); margin-left: 4px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ex-side { display: grid; gap: 12px; align-content: start; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--faint); }
+  .crumbs :global(button) { border: 0; background: none; padding: 0; color: var(--acc); font-size: 13px; }
+  .ex-list { display: grid; gap: 2px; }
+  .ex-list :global(button) { width: 100%; display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent; text-align: left; font-size: 14px; }
+  .ex-list :global(button:hover), .ex-list :global(button:focus-visible) { background: rgba(255,255,255,.06); }
+  .ex-list :global(button[disabled]) { cursor: default; color: var(--muted); }
+  .ex-list :global(i) { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .ex-list :global(em) { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Large files */
+  .lf { display: grid; gap: 6px; align-content: start; }
+  .lf li { border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.025); transition: opacity .5s var(--ease), transform .6s var(--ease), max-height .6s var(--ease), margin .6s, border-color .3s; max-height: 120px; overflow: hidden; }
+  .lf li:has(input:checked) { border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 6%, transparent); }
+  .lf li.gone { opacity: 0; transform: translateX(40px) scale(.97); max-height: 0; margin-top: -6px; border-color: transparent; }
+  .lf label { display: grid; grid-template-columns: 18px 42px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; }
+  .lf li.locked label { cursor: default; opacity: .7; }
+  .lf input { accent-color: var(--acc); width: 16px; height: 16px; }
+  .lf-ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.07); font: 600 11px ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; color: var(--acc); }
+  .lf-main { display: grid; gap: 3px; min-width: 0; }
+  .lf-main small { color: var(--faint); font-size: 12.5px; }
+  .lf-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 4px; }
+  .lf-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--s2), var(--acc)); border-radius: inherit; }
+  .lf-gb { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+  /* Duplicates */
+  .dups-intro { margin-bottom: -4px; }
+  .dups { display: grid; gap: 14px; align-content: start; }
+  .dgroup { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 14px; margin: 0; min-width: 0; }
+  .dgroup legend { padding: 0 6px; font-size: 14px; }
+  .dcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .dcard { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; transition: border-color .3s, background .3s, opacity .5s, transform .5s var(--ease), filter .5s; }
+  .dcard input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .dcard:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+  .dcard:has(input:checked) { border-color: color-mix(in srgb, var(--acc) 60%, transparent); background: color-mix(in srgb, var(--acc) 8%, transparent); }
+  .thumb { width: 44px; height: 44px; border-radius: 9px; background: linear-gradient(135deg, hsl(var(--h) 70% 62%), hsl(calc(var(--h) + 40) 60% 38%)); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+  .dmeta { display: grid; gap: 2px; min-width: 0; font-size: 12.5px; }
+  .dmeta b { font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dmeta em { font-style: normal; color: var(--faint); }
+  .dcard:has(input:checked) em { color: #8ff0c0; }
+  .dcard.gone { opacity: 0; transform: scale(.9) translateY(6px); filter: blur(4px); pointer-events: none; }
+
+  /* Cleanup */
+  .cu { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: center; }
+  .cu-ring { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; }
+  .cu-ring svg { width: 100%; height: 100%; overflow: visible; }
+  .cu-num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .cu-num b { font-size: 52px; font-weight: 600; letter-spacing: -0.005em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .cu-num span { color: var(--faint); font-size: 13px; margin-top: 6px; }
+  .cu-list { display: grid; gap: 4px; }
+  .sw { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; cursor: pointer; transition: background .3s; position: relative; }
+  .sw:hover { background: rgba(255,255,255,.04); }
+  .sw input { position: absolute; opacity: 0; width: 38px; height: 22px; margin: 0; cursor: pointer; }
+  .sw .track { width: 38px; height: 22px; border-radius: 999px; background: rgba(255,255,255,.14); position: relative; transition: background .3s; }
+  .sw .track span { position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .35s var(--ease); box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+  .sw input:checked + .track { background: var(--c); }
+  .sw input:checked + .track span { transform: translateX(16px); }
+  .sw input:focus-visible + .track { outline: 2px solid #fff; outline-offset: 2px; }
+  .cu-gb { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .sw.cleared { opacity: .45; }
+  .sw.cleared .cu-gb { text-decoration: line-through; }
+
+  @media (max-width: 980px) {
+    .demo-shell { grid-template-columns: 1fr; }
+    .demo-tabs { grid-template-columns: 1fr 1fr; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; }
+    .demo-tabs button { padding: 10px; font-size: 14px; }
+    .demo-tabs button small { display: none; }
+    .ex, .cu { grid-template-columns: 1fr; }
+    .dcards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .demo-panes { padding: 14px; }
+    .lf label { grid-template-columns: 18px 1fr auto; }
+    .lf-ico { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dpane { animation: none; } .ex-sys { transition: none; } .ex-sys :global(.orbit), .ex-sys :global(.planet) { animation: none; } }
+</style>
