@@ -6,14 +6,18 @@ import Footer from "../components/Footer.astro";
 
 <Base
   title="Privacy · Clean Free"
-  description="Clean Free measures everything on your Mac and keeps it there. No account, no tracking, nothing uploaded."
+  description="Clean Free measures everything on your Mac and keeps it there. No account, no file uploads unless you ask, and only anonymous usage counts you can turn off."
   path="/privacy"
 >
   <Nav home={false} />
   <main id="main" class="wrap privacy">
     <p class="eyebrow">Privacy</p>
-    <h1 class="h2">Everything stays on your Mac.</h1>
-    <p class="lead">Short version: Clean Free has no account, no analytics and no tracking, and it never uploads your files or what it finds.</p>
+    <h1 class="h2">Your files stay on your Mac.</h1>
+    <p class="lead">
+      Short version: Clean Free has no account and never uploads your files or what it finds, unless you ask Sleep to put something
+      in the cloud. It sends anonymous counts of which
+      features get used, and you can turn that off.
+    </p>
 
     <h2 class="h3">What Clean Free looks at</h2>
     <p>
@@ -34,11 +38,23 @@ import Footer from "../components/Footer.astro";
       </li>
       <li>
         <b>Sleep, only if you use it.</b> To check that a project is all online, it asks the project's own remote (GitHub, GitLab
-        or your server) what it has, with <code>git ls-remote</code>. Waking a project clones it from there. Both use Git as you,
-        and nothing is uploaded. Folders and files that sleep on a drive go only to that drive, never online.
+        or your server) what it has, with <code>git ls-remote</code>. Waking a project clones it from there. Both use Git as you.
+        Folders and files that sleep on a drive go only to that drive. If you choose Google Drive or a cloud folder like iCloud
+        Drive or Dropbox, they're uploaded there, and in Google Drive Clean Free can only see the files it put there itself.
+      </li>
+      <li>
+        <b>Anonymous usage counts, unless you turn them off.</b> When you open a page or use a tool, Clean Free notes its name, like
+        “Large Files opened” or “caches cleaned”, and sends these counts to <a href="https://aptabase.com" rel="noopener">Aptabase</a>,
+        an open-source, privacy-first analytics service. Each count comes with the Clean Free version, macOS version and language, and a
+        random ID that changes every time the app opens. It never includes file names, paths, sizes, project names or email addresses.
+        Aptabase doesn't use cookies or device IDs. It works out the country and region from the connection, and doesn't keep IP
+        addresses (<a href="https://aptabase.com/legal/privacy" rel="noopener">its privacy policy</a>).
       </li>
     </ul>
-    <p>Nothing else is sent anywhere. There's no telemetry, crash reporting or usage tracking.</p>
+    <p>
+      To stop the counts, choose <b>Clean Free → Share Anonymous Usage Data</b> in the menu bar, or <b>Turn off</b> on the last step
+      of the welcome tour. Nothing else is sent anywhere: no crash reports, no advertising IDs, no tracking across apps or websites.
+    </p>
 
     <h2 class="h3">Permissions</h2>
     <p>
